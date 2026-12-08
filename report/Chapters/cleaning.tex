@@ -1,0 +1,81 @@
+\pageheading{Data cleaning: scope and rules}
+\begin{itemize}
+\item \textbf{Source:} clustering notebook, Sections 1--5; semicolon-delimited ACDC dataset.
+\item \textbf{Unit:} one member record; a member may belong to a team account.
+\item \textbf{Traceability:} preserve \texttt{raw} and \texttt{source\_members}; modify \texttt{clean\_members}; record decisions in \texttt{audit\_flags}.
+\end{itemize}
+
+\subsection{Population carried forward}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule Stage & Records \\\midrule
+Source rows & 15,465 \\
+Exact duplicate rows removed & 15 \\
+Member records after deduplication & 15,450 \\
+Sparse profiles excluded from modelling & 2 \\
+Common modelling population & 15,448 \\\bottomrule
+\end{tabular}
+\caption{Notebook Sections 2 and 6. Sparse-profile exclusion is a modelling decision, not deletion from the cleaned member table.}
+\end{table}
+
+\subsection{Representation and validity rules}
+\begin{table}[H]
+\smalltable
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}YY@{}}
+\toprule Area & Cleaning action & Detail to explain \\\midrule
+Categories & Trim whitespace; normalize case; map known aliases. & Gender: 12 to 3 labels; country: 33 to 8; industry: 43 to 11; plan: 19 to 5. \\[4pt]
+Plans and flags & Order five plan categories; convert flags to nullable Boolean values. & Tier order does not imply equal distances; categories stay outside baseline distances. \\[4pt]
+Numeric formats & Remove euro symbols and commas from revenue; cast numeric inputs to float. & Keep recorded zeros; preserve source revenue for adjustment review. \\[4pt]
+Dates & Parse ISO and day/month/year formats explicitly. & Unparseable values become missing; first membership end is not a churn date. \\[4pt]
+Invalid cells & Mask age outside 18--100, negative numeric values and weekly allowance above seven. & Retain the member; age range is an EDA screening assumption. \\\bottomrule
+\end{tabularx}
+\end{table}
+\begin{itemize}
+\item \textbf{Missing categories:} remain missing in cleaned data; use ``Unknown'' only in the profiling copy.
+\item \textbf{To expand:} justify the alias mapping and screening bounds using Deliverable 1 evidence.
+\end{itemize}
+
+\pageheading{Data cleaning: audit decisions}
+\begin{table}[H]
+\smalltable
+\begin{tabularx}{\linewidth}{@{}Yrp{0.41\linewidth}@{}}
+\toprule Check & Members & Implemented response \\\midrule
+Candidate end-date placeholder: 1970-01-01 & 3,954 & Flag; replace with missing date. \\[3pt]
+Candidate recency placeholder: 999 & 1,298 & Flag; replace with missing value. \\[3pt]
+Negative colleague count & 565 & Flag; mask the cell. \\[3pt]
+Age outside screening range & 143 & Flag; mask the cell. \\[3pt]
+First end before start & 152 & Flag; mask the end date. \\[3pt]
+Last swipe before start & 94 & Flag; mask the swipe date. \\[3pt]
+Negative recorded revenue & 82 & Mask in cleaned data; retain source value. \\[3pt]
+Service-flag contradictions & 255 & Retain; evaluate exclusion later. \\[3pt]
+Last swipe after first end & 61 & Retain for review; a renewal may explain it. \\[3pt]
+Identical source profiles, distinct IDs & 332 & Flag; retain distinct members. \\\bottomrule
+\end{tabularx}
+\caption{Selected checks from notebook Section 4; counts refer to 15,450 deduplicated records. Flags overlap and must not be summed.}
+\end{table}
+
+\subsection{Rules that preserve uncertain information}
+\begin{itemize}
+\item Preserve \textbf{1,742 recorded revenue zeros}; activity alone does not explain billing.
+\item Missing service quantities remain unknown; a median fill of zero does not establish zero usage.
+\item Retain extreme positive values; use transformation and sensitivity analysis instead of automatic deletion.
+\item Flag zero weekly allowances and visits above entitlement; avoid inventing current status or an extraction date.
+\end{itemize}
+
+\subsection{Candidate features for profiling and sensitivity}
+\begin{table}[H]
+\smalltable
+\begin{tabularx}{\linewidth}{@{}p{0.28\linewidth}Y@{}}
+\toprule Feature & Construction and restriction \\\midrule
+Last-period utilization & Actual / entitled visits; require positive entitlement; do not cap at one. \\
+Add-on breadth & Sum nine service flags only when all nine are known. \\
+Value per visit & Lifetime revenue / total visits; require positive visits. \\
+First-period duration & Positive days between first start and end; not total tenure. \\\bottomrule
+\end{tabularx}
+\end{table}
+\begin{itemize}
+\item \textbf{To verify before expansion:} the load cell removes exact duplicates but does not explicitly stop on conflicting repeated IDs; a later assertion checks uniqueness.
+\item \textbf{To verify before expansion:} Section 4 mentions fractional-count masking, but the current cleaning loop does not implement that check. Fractional entitled visits are explicitly allowed.
+\item \textbf{To expand:} confirm placeholder meanings, billing scope and service-flag time windows with the data owner.
+\end{itemize}

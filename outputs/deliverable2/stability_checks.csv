@@ -1,0 +1,27 @@
+perspective,check,repeat,ARI
+Behavior,K-means seed,0,0.9933030587897412
+Behavior,K-means seed,1,0.9933038164518145
+Behavior,K-means seed,2,0.9991244597400658
+Behavior,K-means seed,3,0.9988327549480136
+Behavior,K-means seed,4,0.9988327549480136
+Behavior,K-means seed,5,0.9979580661305043
+Behavior,K-means seed,6,0.9979580661305043
+Behavior,K-means seed,7,0.9997080822428195
+Behavior,K-means seed,8,0.9912732632560866
+Behavior,K-means seed,9,0.9991244597400658
+Behavior,80% population + refit prep,0,0.9974476903477203
+Behavior,80% population + refit prep,1,0.956875406161983
+Behavior,80% population + refit prep,2,0.9909107682007672
+Value,K-means seed,0,1.0
+Value,K-means seed,1,1.0
+Value,K-means seed,2,1.0
+Value,K-means seed,3,1.0
+Value,K-means seed,4,1.0
+Value,K-means seed,5,1.0
+Value,K-means seed,6,1.0
+Value,K-means seed,7,1.0
+Value,K-means seed,8,1.0
+Value,K-means seed,9,1.0
+Value,80% population + refit prep,0,0.9995104587859063
+Value,80% population + refit prep,1,0.9998810583018155
+Value,80% population + refit prep,2,0.9990250271922089

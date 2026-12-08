@@ -1,0 +1,8 @@
+check,repeat,n,ARI vs final
+80% population + refit prep + merge,0,12358,0.9974704947740247
+80% population + refit prep + merge,1,12358,0.9705381266660006
+80% population + refit prep + merge,2,12358,0.9920988592225506
+99th percentile caps,0,15448,0.28533175713561243
+MinMax scaling,0,15448,0.34664445706407737
+KNN imputation,0,15448,0.9538153433172828
+Exclude service contradictions,0,15193,0.9967770083878245

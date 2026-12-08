@@ -1,0 +1,74 @@
+{
+  "notebook": "notebooks/Group17_Clustering_Code.ipynb",
+  "notebook_sha256": "c8cd3b84102f224aed8b57aa437cd4dba64169a1fd9c9dc8daec495cfcedd17b",
+  "figures": [
+    {
+      "file": "notebook_model_curves.png",
+      "source": "unaltered embedded notebook PNG",
+      "cell_prefix": "fig, axes = plt.subplots(2, 3, figsize=(15, 8)",
+      "sha256": "d8a3eea454ad88944f3f7eac1495a00bf08468b437a7ad3f114bffcbfec1d25f"
+    },
+    {
+      "file": "notebook_full_ward_trees.png",
+      "source": "unaltered embedded notebook PNG",
+      "cell_prefix": "fig, axes = plt.subplots(2, 3, figsize=(15, 8)",
+      "sha256": "93260571765ab89f6aacfee03753db8e4b1218cce1b445565aaf548060891e38"
+    },
+    {
+      "file": "notebook_cross_counts.png",
+      "source": "unaltered embedded notebook PNG",
+      "cell_prefix": "membership = pd.DataFrame(selected_labels)",
+      "sha256": "afc5319fceeb5ec8cd5299cee7118fb541aeee4344f139bad225611d883cb590"
+    },
+    {
+      "file": "merge_dendrogram.png",
+      "source": "unaltered embedded notebook PNG",
+      "cell_prefix": "membership = pd.DataFrame(selected_labels)",
+      "sha256": "dac6ada461cf707b07fe4f179ed395bf6d93ed4278576cc8ef7c71dc7fd52ca4"
+    },
+    {
+      "file": "notebook_silhouette_bands.png",
+      "source": "unaltered embedded notebook PNG",
+      "cell_prefix": "selected_specs, selected_labels =",
+      "sha256": "5e90924838a8662d2acc2be6abf56dd266f146bb4d05098aafdf28cb76d82cb6"
+    },
+    {
+      "file": "notebook_profiles.png",
+      "source": "unaltered embedded notebook PNG",
+      "cell_prefix": "final_profile = profiling_data.loc",
+      "sha256": "7c264f8a4f6f21f774bb366e9cfe601c905fcf6952bb175eaaed488f06247d5b"
+    },
+    {
+      "file": "notebook_context.png",
+      "source": "unaltered embedded notebook PNG",
+      "cell_prefix": "final_profile = profiling_data.loc",
+      "sha256": "76294a0525802d5632f487917882987a62ab70b93a842e90d23c0322cece4631"
+    },
+    {
+      "file": "notebook_distributions.png",
+      "source": "unaltered embedded notebook PNG",
+      "cell_prefix": "final_profile = profiling_data.loc",
+      "sha256": "37af1c5e43e9d45a85d5d8991f58aa54bf3ba5129d16be6224c567c41a9dea0a"
+    },
+    {
+      "file": "model_comparison.pdf",
+      "source": "Notebook Section 10; perspective_model_comparison.csv. Solid=SSE; dashed=silhouette.",
+      "note": "Notebook analysis reformatted for report legibility; unchanged values."
+    },
+    {
+      "file": "final_profiles.pdf",
+      "source": "Notebook Section 16; identical prepared features and saved final member labels.",
+      "note": "Notebook analysis reformatted for report legibility; unchanged values."
+    },
+    {
+      "file": "observed_distributions.pdf",
+      "source": "Notebook Section 16; same observed distributions; outlier markers hidden, records retained.",
+      "note": "Notebook analysis reformatted for report legibility; unchanged values."
+    },
+    {
+      "file": "integrated_sensitivity.pdf",
+      "source": "Notebook Section 15 integrated validation; integrated_stability_checks.csv.",
+      "note": "Notebook analysis reformatted for report legibility; unchanged values."
+    }
+  ]
+}

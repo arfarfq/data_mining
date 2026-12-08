@@ -1,0 +1,15 @@
+{
+  "notebook": "notebooks/Group17_Clustering_Code.ipynb",
+  "notebook_sha256": "aeda581b32e82124f596c58d967affaca92bfa6412a9f93545dfac90cf173413",
+  "figures": {
+    "preparation_missingness.pdf": "Section 6: deterministic preparation replay, eligible observed inputs",
+    "preparation_distributions.png": "Section 9: unaltered embedded distribution graph",
+    "preparation_imputation.pdf": "Section 9: saved imputation_validation.csv; log MAE"
+  },
+  "preparation_summary": {
+    "source": 15465,
+    "deduplicated": 15450,
+    "eligible": 15448,
+    "any_imputed": 3351
+  }
+}

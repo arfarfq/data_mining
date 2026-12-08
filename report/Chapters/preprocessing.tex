@@ -1,0 +1,102 @@
+\pageheading{Preprocessing: features and missing values}
+\begin{itemize}
+\item \textbf{Source:} notebook Sections 6--9; common eligible population of 15,448 members.
+\item \textbf{Eligibility:} exclude only profiles missing more than half of six inputs (four or more missing); retain an exclusion audit.
+\item \textbf{Separate perspectives:} Behaviour uses weekly visits, meeting hours, event hours and guest passes; Value uses lifetime revenue and renewals.
+\item \textbf{Excluded from default distances:} member IDs, demographics, plan categories, recency, dates and uncertain account-normalized rates.
+\end{itemize}
+
+\begin{table}[H]
+\smalltable
+\begin{tabularx}{\linewidth}{@{}Ylrrr@{}}
+\toprule Feature & View & Missing & Missing (\%) & Fill median \\\midrule
+Average weekly visits & Behaviour & 0 & 0.00 & 1.42 \\
+Meeting-room hours & Behaviour & 1,309 & 8.47 & 0.00 \\
+Event-space hours & Behaviour & 6 & 0.04 & 0.00 \\
+Guest passes issued & Behaviour & 1,274 & 8.25 & 0.00 \\
+Lifetime revenue (EUR) & Value & 1,120 & 7.25 & 859.22 \\
+Renewal count & Value & 66 & 0.43 & 0.00 \\\bottomrule
+\end{tabularx}
+\caption{Observed eligible inputs and baseline fill values from notebook Section 6, rounded to two decimals.}
+\end{table}
+\begin{figure}[H]
+\centering\includegraphics[width=.90\linewidth]{Graphics/analysis/preparation_missingness.pdf}
+\caption{Missingness before median filling; reproduced from the notebook's preparation steps.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Baseline:} fill each feature using its observed eligible-population median; preserve every observed value and genuine zero.
+\item \textbf{Review flags:} 3,351 members need at least one fill (21.7\%); seven have no observed Value inputs; none have all Behaviour inputs missing.
+\item Keep missingness flags for review; do not add them to baseline distances. Imputed counts are estimates and may be fractional.
+\item \textbf{To expand:} discuss whether median filling creates concentrations, especially for members with an entirely missing Value perspective.
+\end{itemize}
+
+\pageheading{Preprocessing: transformation and scaling}
+\begin{itemize}
+\item Start with median-filled features in original units.
+\item Apply $\log(1+x)$ to weekly visits, meeting hours, event hours, guest passes and lifetime revenue; leave renewals unlogged.
+\item Apply StandardScaler to each perspective; centre features at zero and scale to unit variance unless constant.
+\item Save fitted scalers by treatment and perspective; retain observed original-unit tables for interpretation.
+\end{itemize}
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{Graphics/analysis/preparation_distributions.png}
+\caption{Original saved notebook Section 9 graph: observed distributions in log space, excluding missing cells and preserving zeros. Renewals are logged here for visualization only.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Rationale:} log transformation compresses extreme positive values while retaining zero; scaling prevents large numerical units from dominating Euclidean distances.
+\item \textbf{IQR audit:} event hours and guest passes have zero IQR; blanket IQR deletion would remove genuine positive service use.
+\item \textbf{Alternative:} cap the same five continuous features at observed 99th percentiles estimated before imputation, then standardize.
+\end{itemize}
+\begin{table}[H]
+\smalltable
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule Feature & Observed 99th percentile & Above cap \\\midrule
+Average weekly visits & 5.32 & 152 \\
+Meeting-room hours & 326.80 & 141 \\
+Event-space hours & 127.44 & 155 \\
+Guest passes issued & 117.27 & 142 \\
+Lifetime revenue (EUR) & 25,680.23 & 144 \\\bottomrule
+\end{tabularx}
+\caption{Notebook Section 7; capping is an alternative to the baseline log treatment.}
+\end{table}
+\begin{itemize}
+\item \textbf{To expand:} justify similarity assumptions and compare log versus cap treatment and Standard versus MinMax scaling using later sensitivity results.
+\end{itemize}
+
+\pageheading{Preprocessing: imputation evidence and checks}
+\begingroup
+\small
+\setstretch{1.04}
+\subsection{Median versus five-neighbour imputation}
+\begin{itemize}
+\item Hide the same fixed 5\% of observed cells for both methods; test only features with genuine missingness; random seed 42.
+\item Fit medians and scales on the masked table; hidden values must not inform preprocessing.
+\item For KNN, log and standardize within each perspective; use five neighbours; inverse-transform estimates to original units and fill only missing entries.
+\item Distinguish the KNN distance scaler from final clustering scalers; fit preprocessing again within each resampled population.
+\end{itemize}
+\begin{table}[H]
+\smalltable
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule Feature & Hidden cells & Median MAE & KNN MAE \\\midrule
+Meeting-room hours & 706 & 36.101 & 36.294 \\
+Event-space hours & 772 & 4.609 & 5.038 \\
+Guest passes issued & 708 & 5.798 & 6.271 \\
+Lifetime revenue (EUR) & 716 & 6,352.660 & 6,134.765 \\
+Renewal count & 769 & 0.965 & 0.863 \\\bottomrule
+\end{tabularx}
+\caption{Notebook Section 9 saved validation output. MAE is in each feature's original units; compare methods within a row.}
+\end{table}
+\begin{figure}[H]
+\centering\includegraphics[width=.90\linewidth]{Graphics/analysis/preparation_imputation.pdf}
+\caption{Saved log-space MAE comparison; lower is better. KNN improves Value reconstruction but worsens all three service quantities.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Working decision:} retain the transparent median baseline; carry KNN forward as a sensitivity alternative.
+\item \textbf{Limit:} random masking tests reconstruction of observed cells; it does not establish the true missing-data mechanism.
+\end{itemize}
+\subsection{Preparation checks and expansion points}
+\begin{itemize}
+\item Notebook assertions pass: unique IDs and aligned rows; no negative cleaned numeric values; finite completed and scaled matrices; observed values and revenue zeros preserved.
+\item Outputs: Behaviour matrix $15{,}448\times4$; Value matrix $15{,}448\times2$; separate observed, filled, scaled and audit tables.
+\item \textbf{To expand:} interpret RMSE alongside MAE; assess label changes under alternative imputation; confirm source semantics before finalizing assumptions.
+\end{itemize}
+\endgroup

@@ -1,0 +1,14 @@
+feature,test,p,effect,effect measure,note,Holm adjusted p
+avg_weekly_visits,Kruskal-Wallis,0.0,0.11887501487468025,epsilon squared,input: circular,0.0
+meeting_room_hours,Kruskal-Wallis,0.0,0.46682066268305755,epsilon squared,input: circular,0.0
+event_space_hours,Kruskal-Wallis,0.0,0.17444772089352267,epsilon squared,input: circular,0.0
+guest_passes_issued,Kruskal-Wallis,0.0,0.2545089070697065,epsilon squared,input: circular,0.0
+lifetime_value,Kruskal-Wallis,0.0,0.5218337275193519,epsilon squared,input: circular,0.0
+addon_breadth,Kruskal-Wallis,0.0,0.3096275482895367,epsilon squared,context: exploratory,0.0
+plan_tier,chi-square,0.0,0.22555438295187996,Cramer V,100.0% expected cells ≥5,0.0
+n_renewals,Kruskal-Wallis,1.4425149406329591e-237,0.07079085492721042,epsilon squared,input: circular,8.655089643797754e-237
+last_period_utilization_ratio,Kruskal-Wallis,7.649303732620195e-124,0.036603296002968466,epsilon squared,context: exploratory,3.824651866310097e-123
+country,chi-square,5.195330939301351e-64,0.10638718221526486,Cramer V,100.0% expected cells ≥5,2.0781323757205404e-63
+industry,chi-square,8.212688598764071e-25,0.07307185586305785,Cramer V,100.0% expected cells ≥5,2.463806579629221e-24
+is_team_account,chi-square,0.6295122966764397,0.00774069906506909,Cramer V,100.0% expected cells ≥5,1.0
+age,Kruskal-Wallis,0.7654715103251456,0.0,epsilon squared,context: exploratory,1.0
