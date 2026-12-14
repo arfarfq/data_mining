@@ -1,23 +1,5 @@
-\pageheading{Data cleaning: scope and rules}
-\begin{itemize}
-\item \textbf{Source:} clustering notebook, Sections 1--5; semicolon-delimited ACDC dataset.
-\item \textbf{Unit:} one member record; a member may belong to a team account.
-\item \textbf{Traceability:} preserve \texttt{raw} and \texttt{source\_members}; modify \texttt{clean\_members}; record decisions in \texttt{audit\_flags}.
-\end{itemize}
-
-\subsection{Population carried forward}
-\begin{table}[H]
-\centering
-\begin{tabular}{@{}lr@{}}
-\toprule Stage & Records \\\midrule
-Source rows & 15,465 \\
-Exact duplicate rows removed & 15 \\
-Member records after deduplication & 15,450 \\
-Sparse profiles excluded from modelling & 2 \\
-Common modelling population & 15,448 \\\bottomrule
-\end{tabular}
-\caption{Notebook Sections 2 and 6. Sparse-profile exclusion is a modelling decision, not deletion from the cleaned member table.}
-\end{table}
+\pageheading{Data}
+The dataset included 15,465 rows of member data. The full column descriptions can be found in Annex \ref{sec:annexes}. The dataset contained 15 exact duplicate rows which were dropped, resulting in a dataset of 15,450 rows. Further preprocessing involved standardising inconsistent values, harmonising discrepancies in formatting and naming conventions, and ensuring consistency across variables.
 
 \subsection{Representation and validity rules}
 \begin{table}[H]

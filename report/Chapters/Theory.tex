@@ -88,11 +88,7 @@ where $N$ is the total number of data points. This procedure is repeated until $
 % Define the squared Euclidean distance between
 % observation i and its nearest selected centroid.
 
-\begin{equation}
-    D(\mathbf{x}_i)^2 =
-    \min_{\boldsymbol{\mu}\in M}
-    \|\mathbf{x}_i-\boldsymbol{\mu}\|^2,
-\end{equation}
+
 
 % Define M as the set of already selected centroids.
 
@@ -100,11 +96,7 @@ where $N$ is the total number of data points. This procedure is repeated until $
 % Explain that subsequent centroids are sampled
 % with probability proportional to squared distance.
 
-\begin{equation}
-    P(\mathbf{x}_i) =
-    \frac{D(\mathbf{x}_i)^2}
-    {\sum_{j=1}^{N}D(\mathbf{x}_j)^2},
-\end{equation}
+
 
 % Define N as the total number of observations.
 % Explain that observations farther from existing
