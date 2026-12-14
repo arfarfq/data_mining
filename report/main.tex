@@ -8,6 +8,7 @@
 \usepackage{xcolor,microtype,setspace,fancyhdr,enumitem}
 \usepackage[font=small,labelfont=bf,justification=raggedright,singlelinecheck=false]{caption}
 \usepackage{csquotes}
+\usepackage[authoryear,round]{natbib}
 \usepackage{hyperref}
 \usepackage{bookmark}
 \usepackage{float}
@@ -48,7 +49,8 @@
 \input{Chapters/Recommendations}
 \input{Chapters/Limitations}
 \input{Chapters/Conclusion}
-\section*{References}
+\bibliographystyle{plainnat}
+\bibliography{references}
 \clearpage
 \renewcommand{\thepage}{A\arabic{page}}
 \setcounter{page}{1}
