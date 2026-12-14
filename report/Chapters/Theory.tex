@@ -1,5 +1,129 @@
 \pageheading{Theory: similarity, clustering and validation}
 
+\subsection{Clustering Methods}
+
+\subsection{Ward's Hierarchical Clustering}
+
+Ward's method \citep{ward1963hierarchical} is hierachial clustering method that aims to create groups by minimising the increase of wihtin cluster variance at each merging step. Unlike (FILL), Ward's method determines whether clusters should be merged based on variance.
+
+Each observation is initially treated like a cluser. At each iteration, the pair of clusters producing
+the smallest increase in total WCSS is merged:
+
+\begin{equation}
+    WCSS = \sum_{k=1}^{K} \sum_{i \in C_k}
+    \|\mathbf{x}_i - \boldsymbol{\mu}_k\|^2,
+\end{equation}
+
+where $C_k$ denotes cluster $k$, $\mathbf{x}_i$ is the feature vector of observation $i$, and $\boldsymbol{\mu}_k$ is the cluster centroid.
+
+The increase in WCSS resulting from merging clusters A and B is given by
+
+\begin{equation}
+    \Delta(A,B) =
+    \frac{n_A n_B}{n_A+n_B}
+    \|\boldsymbol{\mu}_A-\boldsymbol{\mu}_B\|^2,
+\end{equation}
+
+and $n_A$ and $n_B$ denote the respective cluster sizes. The procedure continues until all observations form a single cluster, yielding a dendrogram. The number of clusters, $K$, can be determined through visual inspection of the dendrogram or by evaluating cluster validity indices, such as the silhouette coefficient.
+
+[PERHAPS INCLUDE GRAPH OF DENDOGRAM]
+
+\subsection{K-means Clustering}
+
+% INTRODUCTION
+K-means is a partition-based clustering method that creates clusters by minimising the within-cluster sum of squares \citep{macqueen1967some}. K-means initialises \(K\) random observations as centroids. Each obsersation is then assigned to the nearest centroid, where 
+
+\begin{equation}
+    c_i = \arg\min_{k \in \{1,\ldots,K\}}
+    \|\mathbf{x}_i-\boldsymbol{\mu}_k\|^2,
+\end{equation}
+
+where $c_i$ denotes the cluster assignment of observation $i$, $\mathbf{x}_i$ is its feature vector, and $\boldsymbol{\mu}_k$ is the centroid of cluster $k$.
+
+Following the assignment, centroids are recalculated as the mean of all observations assigned to its cluster
+
+\begin{equation}
+    \boldsymbol{\mu}_k =
+    \frac{1}{|C_k|}
+    \sum_{i \in C_k}\mathbf{x}_i,
+\end{equation}
+
+where $C_k$ denotes the set of observations assigned to cluster $k$, and $|C_k|$ is the number of observations in that cluster. The assignment of points to a centroid, and the recalculation of these centroids is repeated until convergence is met. he number of clusters, $K$, can be determined using the elbow method, which examines the reduction in WCSS as $K$ increases, or cluster validity indices, such as the silhouette coefficient explaiin (REf).
+
+\subsection{K-means++ Clustering}
+
+
+% INTRODUCTION
+K-means++ improves on the initalisation of conventioanly K-means \citep{arthur2007kmeans}. This algorithms reduces the chance of a poor optimisation - usually when all the points are close together. K-means++ initialises the first centroid randomly and, much like K-means, the distance to each data point \(x\) is calculated. 
+
+
+\begin{equation}
+    D(\mathbf{x}_i)^2 =
+    \min_{\boldsymbol{\mu}\in M}
+    \|\mathbf{x}_i-\boldsymbol{\mu}\|^2,
+\end{equation}
+
+where $M$ denotes the set of previously selected centroids.
+
+Subsequent centroids are sampled with probability proportional to their squared distance from the nearest existing centroid:
+
+\begin{equation}
+    P(\mathbf{x}_i) =
+    \frac{D(\mathbf{x}_i)^2}
+    {\sum_{j=1}^{N}D(\mathbf{x}_j)^2},
+\end{equation}
+
+where $N$ is the total number of data points. This procedure is repeated until $K$ initial centroids have been selected, after which the conventional K-means algorithm is applied.
+
+
+% Explain that K-means++ improves the initialisation
+% of K-means rather than changing its objective.
+% Reference: \citep{arthur2007kmeans}
+
+% FIRST CENTROID
+% State that the first centroid is selected
+% uniformly at random from the observations.
+
+% DISTANCE CALCULATION
+% Define the squared Euclidean distance between
+% observation i and its nearest selected centroid.
+
+\begin{equation}
+    D(\mathbf{x}_i)^2 =
+    \min_{\boldsymbol{\mu}\in M}
+    \|\mathbf{x}_i-\boldsymbol{\mu}\|^2,
+\end{equation}
+
+% Define M as the set of already selected centroids.
+
+% PROBABILISTIC CENTROID SELECTION
+% Explain that subsequent centroids are sampled
+% with probability proportional to squared distance.
+
+\begin{equation}
+    P(\mathbf{x}_i) =
+    \frac{D(\mathbf{x}_i)^2}
+    {\sum_{j=1}^{N}D(\mathbf{x}_j)^2},
+\end{equation}
+
+% Define N as the total number of observations.
+% Explain that observations farther from existing
+% centroids have higher selection probabilities.
+
+% ITERATION
+% Repeat until K initial centroids are selected.
+
+% CLUSTERING
+% Apply the standard K-means algorithm using
+% the selected initial centroids.
+
+% FINAL OUTPUT
+% Explain that the final output is a partition
+% into K clusters, as in standard K-means.
+% Mention improved initialisation and reduced
+% sensitivity to poor starting centroids.
+
+
 \subsection{Distance defines the segmentation question}
 
 \subsection{Partitioning, hierarchy and alternatives}
