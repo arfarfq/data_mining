@@ -1,8 +1,152 @@
-\section*{Required annexes}
+\section*{Annexes}
 \label{sec:annexes}
 
 \subsection*{A. AI usage statement}
 
+
 \subsection*{B. Contribution statement}
 
 \subsection*{C. Responsibility statement}
+
+\subsection*{D. Data cleaning audit}
+\begingroup
+\small
+\begin{longtable}{@{}p{0.20\linewidth}p{\dimexpr0.53\linewidth-6\tabcolsep-4.5em\relax}r p{0.27\linewidth}@{}}
+\caption{Cleaning decisions and member counts by audit type. A member can appear in several rows. Dashes indicate unreported counts. $^{*}$The duplicate count refers to rows.}
+\label{tab:audit-decisions}\\
+\toprule
+\textbf{Audit type} & \textbf{Observation} & \textbf{Members} & \textbf{Cleaning decision} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Audit type} & \textbf{Observation} & \textbf{Members} & \textbf{Cleaning decision} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Suspected placeholders
+& First membership end date of 1 January 1970
+& 3,954
+& Set to missing. \\
+
+& Exactly 999 days since last visit
+& 1,298
+& Set to missing. \\
+\addlinespace
+
+Out-of-range values
+& Negative number of colleagues on account
+& 565
+& Set to missing. \\
+
+& Ages outside 18--100
+& 143
+& Set to missing. \\
+
+& Negative lifetime value
+& 82
+& Set to missing. \\
+
+& Negative number of renewals
+& 66
+& Set to missing. \\
+
+& Negative days since last visit
+& 56
+& Set to missing. \\
+
+& Weekly plan allowance above seven days
+& 54
+& Set to missing. \\
+
+& Negative total visits
+& 42
+& Set to missing. \\
+
+& Negative meeting room hours
+& 16
+& Set to missing. \\
+
+& Negative event space hours
+& 8
+& Set to missing. \\
+
+& Negative guest passes issued
+& 7
+& Set to missing. \\
+\addlinespace
+
+Inconsistent dates
+& First membership end before membership start
+& 152
+& Set offending date to missing. \\
+
+& Last badge swipe before membership start
+& 94
+& Set offending date to missing. \\
+
+& Last badge swipe after first membership end
+& 61
+& Retained and flagged (possible renewal). \\
+\addlinespace
+
+Conflicting service records
+& Any service flag contradiction
+& 255
+& Retained both fields and flagged. \\
+
+& Zero guest passes with a true flag
+& 124
+& Retained and flagged. \\
+
+& Zero event space hours with a true flag
+& 71
+& Retained and flagged. \\
+
+& Positive meeting room hours with a false flag
+& 55
+& Retained and flagged. \\
+
+& Zero meeting room hours with a true flag
+& 7
+& Retained and flagged. \\
+\addlinespace
+
+Zeros and visits above entitlement
+& Zero revenue
+& --
+& Retained (billing arrangements unknown). \\
+
+& Zero weekly allowance
+& 43
+& Retained and flagged. \\
+
+& Visits above entitlement
+& 8
+& Retained and flagged. \\
+\addlinespace
+
+Duplicates and matching profiles
+& Exact duplicate rows
+& 15$^{*}$
+& Removed duplicate rows. \\
+
+& Matching profiles ignoring dates
+& 435
+& Retained and flagged. \\
+
+& Identical profiles across distinct member IDs
+& 332
+& Retained and flagged. \\
+\addlinespace
+
+Extreme positive values
+& Unusually high usage and revenue
+& --
+& Retained; compared baseline log transformation
+with 99th-percentile capping. \\
+
+\end{longtable}
+\endgroup
