@@ -1,10 +1,10 @@
-\pageheading{Preprocessing for clustering}
+\subsection{Preprocessing for clustering}
 \label{sec:preprocessing}
 
-\subsection{Clustering inputs and missing values}
-The Behaviour perspective groups members by attendance and use of three additional services. The Value perspective groups them by cumulative revenue and renewal history. Both use the same 15,448 eligible members, so each member's assignments can be compared across perspectives. Member IDs link the two sets of assignments. Demographics, plan details and the derived profiling measures provide context for interpreting the groups. Cumulative revenue may reflect account size or membership duration, and the available dates describe only the first membership period.
+\subsubsection{Clustering inputs}
+The clustering inputs have been divided into two perspective, Behaviour and Value. The Behaviour perspective groups members by attendance and their use of meeting-room hours, event-space hours and the number of guest passes issued. The Value perspective groups members by cumulative revenue and renewal history. Each perspective used the same 15,448 eligible members, allowing for each assignment to be compared across perspectives. Demographics, plan details and the derived profiling variables provided context to interpret the resulting groups. A member's cumulative revenue is dependent on more than their spending intensity, and may be reliant on factors such as account size and how long a member has held their membership.  It is worth noting that available dates describe only the first membership period, and therefor cannot be used to reliably establish total membership duration.
 
-Table~\ref{tab:preparation-inputs} gives the observed median for each input. A missing entry was filled with the median for that variable among eligible members. In total, 3,351 members (21.7\%) required at least one estimate. For the three service quantities the median was zero, so imputation placed members with missing quantities at the same value as members with recorded zero use. Missingness flags preserve that distinction for profiling and review.
+Table~\ref{tab:preparation-inputs} gives the observed median for each input.  A median imputation was used, that is, a missing entry was filled with the median for that variable among eligible members. Altogether, 3,351 members (21.7\%) required at least one estimate. For all three service quantities the median was zero. Imputation therefore placed members with missing quantities at the same value as members with recorded zero use. Missingness flags preserved the distinction between imputed medians and true medians for profiling and review.
 
 \begin{table}[htbp]
 \centering\smalltable
@@ -21,11 +21,10 @@ Value     & Lifetime revenue (EUR) & 859.22 \\
 \end{tabularx}
 \end{table}
 
-Seven eligible members lacked both Value inputs. Median imputation therefore gave all seven the same Value profile of EUR~859.22 in revenue and zero renewals. Their Value assignments depend entirely on those estimates. Average weekly visits was observed for every eligible member, so every Behaviour assignment draws on at least one recorded input.
+In total, seven members lacked both of the Value inputs. That is, their median imputation gave the same resulting Value profile, with EUR~859.22 in revenue and zero renewals. Their Value profile depended entirely on median imputation. On the other hand, average weekly visits was observed for every eligible member. Behaviour assignment, therefore, always had one recorded input at a minimum.
 
-\subsection{Validation of the imputation method}
-To assess how accurately missing entries could be estimated, approximately 5\% of observed values were temporarily hidden in each input with missing data. Median imputation and five-nearest-neighbour (KNN) imputation used the same hidden entries and were fitted using the remaining observations. KNN used log-transformed, standardised inputs within each perspective to identify similar members. Its estimates were converted back to the original units before evaluation.
-
+\subsubsection{Validation of the imputation method}
+To evaluate the imputation method, median and K-Nearest Neighbour (KNN) imputation were tested.  Approximately 5\% of observed values were hidden in each input that had missing data. Each imputation method was tested on how well it could recover the missing value. Both methods used the same hidden entries and were fitted using the same set of remaining observations. KNN used log-transformed, standardised inputs within each perspective. Estimates were then converted back to the original units to be evaluated. 
 \begin{table}[htbp]
 \centering\smalltable
 \caption{Reconstruction of hidden values. Mean absolute error (MAE) is expressed in each input's original units. Lower values indicate more accurate estimates.}
@@ -40,21 +39,20 @@ Renewal count & 769 & 0.965 & 0.859 \\ \bottomrule
 \end{tabularx}
 \end{table}
 
-KNN gave its clearest improvement for renewals, reducing mean absolute error from 0.965 to 0.859 renewals (Table~\ref{tab:preparation-imputation}). Its revenue improvement was about EUR~3 against a mean error above EUR~6,300. Revenue root mean squared error exceeded EUR~70,000 for both methods, indicating that some estimates were far from the recorded values. Median imputation gave smaller absolute errors for event-space hours and guest passes, and smaller log-scale errors for all three service quantities. Given these mixed results, the median was retained as the baseline. The masking exercise measures performance on recorded entries and leaves uncertainty about members whose data were missing in the source.
+KNN's greatest improvement was for renewal where it reduced MAE from 0.965 to 0.859, as seen in Table~\ref{tab:preparation-imputation}. Its revenue improvement was less substantial, EUR~3 against a mean error above EUR~6,300. Both methods recorded a high  root mean squared error for revenue, exceeding  EUR~70,000. This indicates that estimates were far from recorded values. Median imputation had smaller error margins for event-space hours and guest passes, and smaller log-scale errors for all three service quantities. Due to not having an out-right better imputer, the median method was retained. This method of masking to test imputation is useful but still has limitations, as it does not account for patterns in data missing at the source.
 
-\subsection{Transformation and scaling}
+\subsubsection{Transformation and scaling}
 \label{sec:preparation-transformation}
-Observed service use was concentrated at zero with a long upper tail (Figure~\ref{fig:preparation-distributions}). For event-space hours and guest passes, even the 75th percentile was zero. An outlier rule based on 1.5 times the interquartile range would therefore flag every positive value in those two inputs, including ordinary service use.
-
+Observed service usage was heavily concentrated around zero with a long upper tail, depicted in Figure~\ref{fig:preparation-distributions}. Event-space hours and guest passes even exhibited a 75th percentile still at zero. Limiting outliers based on a proportion of the interquartile range would therefore flag every positive value for these two inputs. 
 \begin{figure}[htbp]
 \centering\includegraphics[width=.94\linewidth]{Graphics/analysis/clustering_input_distributions.png}
 \caption{Distributions of the six observed clustering inputs on a logarithmic scale. Renewal counts are shown on this scale for display only.}
 \label{fig:preparation-distributions}
 \end{figure}
 
-After imputation, the baseline applied $\log(1+x)$ to average weekly visits, the three service quantities and lifetime revenue. This preserved zero and compressed differences at the upper end of each distribution. Renewals entered standardisation as counts. Each input was then centred on its mean and scaled to unit variance within its perspective, so measurements in euros or hours could not dominate Euclidean distances simply because of their units.
+A baseline $\log(1+x)$ transformation was applied to average weekly visits, the three service quantities and lifetime revenue. This transformation preserved zeros and compressed the differences at the upper end of each distribution. Next, the inputs were centred on their means and scaled to local unit variance. This was done to ensure measurement scaling do not dominate  Euclidean distances simply because of their units.
 
-An alternative applied a separate upper limit to each of the same five inputs before standardisation. Each limit was estimated from the observed 99th percentile before imputation (Table~\ref{tab:preparation-caps}). Under this treatment, all observations above a given limit receive the same value. The logarithmic treatment preserves their ordering. The notebook also defines min--max scaling as an alternative for assessing sensitivity to the choice of scale.
+An alternative perspective was also generated, in which a separate upper limit of the 99th percentile was applied across the inputs. This occurred before standardisation (Table~\ref{tab:preparation-caps}). Observations that crossed this maximum where given the same value. Their ordering was preserved by the logarithmic treatment. 
 
 \begin{table}[htbp]
 \centering\smalltable
@@ -70,5 +68,5 @@ Lifetime revenue (EUR) & 25,680.23 & 144 \\ \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Preparation checks}
-The final Behaviour matrix contained four inputs and the Value matrix contained two. Both contained finite values for the same 15,448 unique member IDs in the same order. Checks confirmed that imputation preserved every observed input, including recorded revenue zeros. The observed data remained available in their original units for interpreting the resulting clusters.
+\subsubsection{Preparation checks}
+The final Behaviour matrix contained four inputs, whilst the Value matrix contained two. Each view contained finite values for the 15,448 unique member who were recorded in the same order. It was ensured that imputation preserved input values, including recorded zeros. The orginal units of the observed data remained available for interpreting the resulting clusters. 
