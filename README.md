@@ -1,6 +1,14 @@
 # ACDC Data Mining Project
 
-This repository contains the exploratory data analysis for the NOVA IMS Data Mining project. The Phase 1 notebook is `notebooks/EDA.ipynb`, and its input is `data/acdc_dataset.csv`.
+This repository contains exploratory analysis and customer segmentation for the NOVA IMS Data Mining project. The input is `data/acdc_dataset.csv`.
+
+## Final clustering notebook
+
+Open [`notebooks/Group17_Final_Clustering.ipynb`](notebooks/Group17_Final_Clustering.ipynb) for the consolidated clustering workflow. It includes a brief EDA recap, shared preprocessing, Full/Behaviour/Value model comparisons, SOM diagnostics, validation, customer profiles and recommendations. All cells have saved outputs. It runs independently of the earlier notebooks and saved models; full execution can take several minutes.
+
+The notebook exports assignments, profile tables, diagnostics and run settings to [`outputs/final_segmentation/`](outputs/final_segmentation/).
+
+The Phase 1 notebook remains `notebooks/EDA.ipynb`.
 
 ## Set up from a fresh clone
 
