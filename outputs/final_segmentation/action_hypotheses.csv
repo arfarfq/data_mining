@@ -1,0 +1,8 @@
+,Segment,Action hypothesis,Evidence or outcome to check,Name
+0,1,Check service capacity and retention needs,"Renewal, satisfaction and service cost",High-Value Service Users
+1,2,Protect the reliability of the regular workspace experience,Renewal and workspace satisfaction,High-Value Regular Users
+2,3,Investigate infrequent attendance despite higher recorded value,"Plan fit, billing period and retention",High-Value Occasional Users
+3,4,Check tenure and renewal opportunity before proposing retention contact,Eligibility for renewal and subsequent renewal,Service Users with Limited Renewals
+4,5,Review workspace plan fit and member needs,Satisfaction and plan retention,Regular Workspace Users
+5,6,Explore whether occasional use matches the purchased plan,Plan fit and voluntary engagement,Occasional Workspace Users
+6,7,Audit recorded value and account context before commercial targeting,Confirmed billing status and data completeness,Near-Zero Recorded Value

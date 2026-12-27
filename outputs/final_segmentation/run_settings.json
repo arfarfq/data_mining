@@ -1,0 +1,75 @@
+{
+  "seed": 42,
+  "kmeans_n_init": 20,
+  "features": [
+    "avg_weekly_visits",
+    "meeting_room_hours",
+    "event_space_hours",
+    "guest_passes_issued",
+    "lifetime_value",
+    "n_renewals"
+  ],
+  "logged_features": [
+    "avg_weekly_visits",
+    "meeting_room_hours",
+    "event_space_hours",
+    "guest_passes_issued",
+    "lifetime_value",
+    "n_renewals"
+  ],
+  "scaler": "Robust",
+  "imputation_methods": {
+    "event_space_hours": "KNN",
+    "guest_passes_issued": "KNN",
+    "lifetime_value": "Rules",
+    "meeting_room_hours": "Rules",
+    "n_renewals": "KNN"
+  },
+  "som_shape": [
+    25,
+    25
+  ],
+  "som_updates": 20000,
+  "ward_neighbours": 20,
+  "stability_repeats": 20,
+  "sample_fraction": 0.8,
+  "eligible_members": 15193,
+  "score_sample_size": 2000,
+  "plot_sample_size": 5000,
+  "hdbscan_display_setting": [
+    50,
+    10
+  ],
+  "hdbscan_grid": [
+    [
+      50,
+      10
+    ],
+    [
+      50,
+      30
+    ],
+    [
+      150,
+      10
+    ],
+    [
+      150,
+      30
+    ]
+  ],
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "minisom": "2.3.6",
+    "umap-learn": "0.6.0"
+  },
+  "business_role_mapping": {
+    "Regular workspace cluster": 5,
+    "Occasional workspace cluster": 1,
+    "Standard Value cluster": 0,
+    "High-repeat Value cluster": 1,
+    "Near-zero Value cluster": 2
+  }
+}
