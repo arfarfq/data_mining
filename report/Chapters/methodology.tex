@@ -77,21 +77,16 @@ The selected  K-means++ configurations were tested by repeating the analysis on 
 
 For each iteration, the computed and full-population assignments were compared. The Adjusted Rand Index (ARI) was measured as an agreement metric. A value closer to 1 indicates a high level of agreement, whilst closer to zero is comparable to chance. Stability was exhibited by the mean, standard deviation, minimum and maximum ARI across the 20 repetitions.
 
-\subsection{Profiling and integration}
-\label{sec:integration-methodology}
-Assignments were joined to cleaned profiling records by member identifier. Original-unit means and medians excluded missing observations separately by variable; standardised means supported feature comparisons. Descriptive names and consistent cluster identifiers followed the observed profiles.
-
-Crossing seven Behaviour and three Value labels produced 21 possible combinations. Counts and percentages supported consolidation into seven business segments. Service-oriented groups were combined within standard-value and high-value profiles, regular and occasional workspace users remained separate, and all near-zero recorded-value combinations formed one segment. Original Behaviour labels were retained. Checks required exactly one segment per eligible member. This consolidation used business rules rather than a separate clustering fit.
-
-Revenue share used total observed lifetime revenue; the revenue index divided revenue share by member share. Revenue coverage measured the proportion with observed revenue. Age, colleagues, plan allowance and known membership tiers provided external descriptive context. Recorded revenue represents historical contribution rather than profitability or future value.
-
 \subsection{Association between Behaviour and Value}
 \label{sec:association-methodology}
-A Pearson chi-square test assessed independence in the $7\times3$ assignment table at the 5\% significance level. Expected frequencies were checked against a minimum of five, and Cram\'er's V measured association strength. Adjusted standardised residuals identified departures from independence, with a two-sided Bonferroni correction across 21 cells giving an absolute threshold of 3.038. The test assumes independent records, potentially weakened by shared accounts, and does not independently validate the final Ward groups.
+A chi-square test showed statistically significant association ($\chi$² = 860.76, df = 12, p < 0.001) between the Behaviour and Value cluster assignments. Despite this, Cramér’s V of 0.1672 indicated only a weak relation. According to Bonferroni-adjusted residuals, Value groups 1, 3,4 and 6 had an over representation of high-value members who were under represented in groups 0 and 5. Overall, this shows that the two perspectives capture related but complementary information.
+
+\subsection{Profiling and integration}
+\label{sec:integration-methodology}
+Members' cluster assignments were joined to their records. Means and medians, in original units, described the resulting clusters, as well as standardised inputs for inter-feature comparison. 
+
+Crossing the resulting groups of each perspective created 21 combinations. To create a more meaningful business perspective, the average of the clustering input features. Ward was applied to these averages. Each combination entered the hierarchy with equal weight regardless of member count. Cuts of two to eight groups were compared.  SSE and $R^2$ was computed on all 15,393 eligible members; silhouette used the common 2,000 members sample. Evaluation of the cuts resulted in eight groups, in which each member received their combination's final label. 
+
+Resulting segments were interpreted using input features and features that were excluded from the clustering. Additional group features were computed, such as member share, revenue share, revenue index, and revenue coverage. Revenue index compared revenue share with member share. Revenue coverage was the group's percentage of members that have observed revenue. 
 
 
-\subsection{Ward integration of the perspective assignments}
-\label{sec:ward-integration}
-The current notebook replaces the business-rule consolidation described above with Ward clustering. The selected K-means++ assignments still define seven Behaviour and three Value profiles. For each of their 21 populated combinations, we calculate the mean of the six transformed, standardised inputs. Ward linkage uses Euclidean distances between these combination averages, merging groups to minimise the increase in within-group squared variation. Each combination has equal initial weight, regardless of its member count. Each member receives their combination's final label; the integration cannot split a combination.
-
-Cuts of two to eight groups are evaluated in the combined six-feature space. SSE and $R^2$ use all 15,393 eligible members, after excluding two sparse records and 55 members with false service flags and nonzero usage. Silhouette uses the same 2,000 sampled members as the perspective diagnostics. The final count balances these scores, group sizes and useful differences in service use and recorded revenue.
