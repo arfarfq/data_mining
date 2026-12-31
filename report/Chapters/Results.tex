@@ -1,10 +1,253 @@
 \pageheading{Results: separate segmentation perspectives}
-\input{Chapters/selection}
-\input{Chapters/profiles}
+
+% Notebook Markdown cell 29
+\subsection*{Choosing candidate models}
+
+How many groups do we need to describe our members? Adding clusters usually lowers the sum of squared errors (SSE), because each member can sit closer to a cluster centre. The elbow plot shows where those gains start to taper off. We also looked at how much variation the groups explain (R\textsuperscript{2}) and how well members fit their own group compared with the nearest alternative (silhouette).
+
+We considered the size and profile of each group alongside those scores. An extra cluster is easier to justify when we can describe what its members have in common and why we would treat them differently.
+
+
+% Notebook Markdown cell 31
+\subsubsection*{12.1 What changes when we add one cluster?}
+
+Each row compares a solution with the one that has one fewer cluster. We report the percentage drop in SSE, the gain in R\textsuperscript{2} and the change in silhouette. Reading these together shows when a closer fit comes at the cost of less distinct groups.
+
+\input{NotebookOutputs/cell_32}
+
+% Notebook Markdown cell 33
+\subsubsection*{12.2 Which solutions look promising?}
+
+\textbf{Behaviour.} Two clusters give a clear broad split (silhouette 0.5370), but explain only 34.25\% of the variation in visits and service use. Moving from five to six to seven clusters raises R\textsuperscript{2} from 72.11\% to 77.16\% to 80.02\%. Silhouette improves across those same cuts, from 0.4835 to 0.4982 to 0.5070. At eight it drops to 0.4410. We therefore looked more closely at five to seven groups, using two as a simple reference.
+
+\textbf{Value.} The biggest step is from two to three groups. R\textsuperscript{2} rises from 40.85\% to 70.27\%, and silhouette rises from 0.4288 to 0.5655. Ward gives almost identical scores at three. Eight groups explain more variation (91.57\%), but the gain in silhouette over three groups is small (0.5736 versus 0.5655). We favoured three groups because their revenue and renewal patterns were easy to describe.
+
+% Copied from notebooks/Group17_Clustering.ipynb; wording unchanged.
+
+
+% Notebook Markdown cell 41
+\subsection*{14. The models we selected}
+
+\textbf{Behaviour: seven groups.} With six groups, about 60\% of members fell into one cluster. Seven groups distinguished regular visitors from occasional visitors even though both made little use of add-ons. The largest group then accounted for 39.87\% of members. SSE fell by 12.51\%, R\textsuperscript{2} rose to 80.02\%, and silhouette improved to 0.5070. An eighth group added only 1.73 percentage points to R\textsuperscript{2} and lowered silhouette.
+
+\textbf{Value: three groups.} Moving from two groups to three cut SSE by 49.74\%. The three groups explained 70.27\% of the variation and had a silhouette of 0.5655. Their profiles capture the differences we wanted to examine: members with few renewals, repeat members with higher recorded revenue, and members with almost no recorded revenue.
+
+
+% Notebook Markdown cell 43
+\subsubsection*{14.1 How common is each profile?}
+
+The counts show how many members each profile represents. We kept smaller groups when they had a recognisable pattern of service use. Their revenue shares later help us judge their importance to the business.
+
+\input{NotebookOutputs/cell_44}
+
+% Notebook Markdown cell 46
+\subsubsection*{14.2 Reading the profiles in their original units}
+
+We returned to visits, hours, guest passes, revenue and renewals so the figures have a practical meaning. The median describes the middle member, while the mean also reflects the heaviest users. Each calculation uses the recorded values available for that feature and leaves out missing observations.
+
+\input{NotebookOutputs/cell_47}
+\input{NotebookOutputs/cell_48}
+
+% Notebook Markdown cell 49
+\subsubsection*{14.3 Comparing each group with the average}
+
+The heatmaps use the transformed, standardized inputs from the models. Values above zero show where a group sits above the overall average for that feature. Values below zero show where it sits below. Use the preceding tables to read those differences in visits, hours or revenue.
+
+\input{NotebookOutputs/cell_50}
+
+% Notebook Markdown cell 51
+\subsubsection*{14.5 How members use the workspace}
+
+Two groups account for most members. \textbf{Regular Workspace Users (B0, 31.44\%)} average 2.41 visits per week. \textbf{Occasional Workspace Users (B5, 39.87\%)} average just 0.60. Both have a median of zero for meeting hours, event hours and guest passes. Attendance is what separates them.
+
+The other five groups differ mainly in which services they use:
+
+\begin{itemize}
+\item \textbf{Meeting and Guest Users (B1, 4.54\%)} average 170.48 meeting-room hours and 48.73 guest passes, with little event-space use.
+\item \textbf{Multi-Service Power Users (B2, 3.40\%)} have the highest average use of all three add-ons, despite averaging only 1.68 visits per week.
+\item \textbf{Meeting Room Specialists (B3, 11.80\%)} average 108.36 meeting-room hours and visit most often, at 3.07 times per week. They use few guest passes or event hours.
+\item \textbf{Event and Meeting Users (B4, 4.76\%)} use both meeting rooms (86.53 hours on average) and event spaces (51.45 hours), with little guest-pass use.
+\item \textbf{Guest-Oriented Users (B6, 4.19\%)} average 30.04 guest passes and make comparatively little use of meeting or event space.
+
+\end{itemize}
+These differences suggest which offers might be worth testing. A meeting-and-event package fits B4's observed use, for example, while guest access is more relevant to B6.
+
+
+% Notebook Markdown cell 52
+\subsubsection*{14.6 What revenue and renewals tell us}
+
+\begin{itemize}
+\item \textbf{Standard-Value, Low-Renewal Members (V0, 63.39\%)} have a median of zero renewals. Median recorded lifetime revenue is 594.05, well below the mean of 3,603.84. Some members may simply have joined too recently to renew.
+\item \textbf{High-Value Repeat Members (V1, 24.83\%)} average 2.84 renewals and 17,399.45 in recorded lifetime revenue. Even at the median (6,742.26), their revenue is much higher than V0's.
+\item \textbf{Near-Zero Recorded Value Members (V2, 11.79\%)} have median recorded revenue of zero, yet average 1.01 renewals. We would need to understand how their payments were recorded before drawing a commercial conclusion.
+\end{itemize}
+
+
+% Notebook Markdown cell 53
+\subsubsection*{14.7 Naming the profiles}
+
+We keep each cluster number alongside its descriptive name so that the profiles below can be traced back to the model output.
+
+
+% Notebook Markdown cell 55
+\subsubsection*{14.8 Which groups account for the revenue?}
+
+For each perspective, we compare a group's share of members with its share of recorded lifetime revenue. A group can be small and still account for a large share of past revenue. Assessing profitability or future value would also require information about costs and how long members have been with us.
+
+\input{NotebookOutputs/cell_57}
+
+% Notebook Markdown cell 58
+\subsubsection*{14.9 A closer look at zero revenue}
+
+Across the dataset used here, 830 members have positive renewals and zero recorded revenue. The table compares revenue, renewals and attendance across the three Value groups to see how much activity sits behind those zeros. The records alone do not explain why a renewal has no corresponding revenue.
+
+\input{NotebookOutputs/cell_59}
+
+
 
 \pageheading{Integration into a final segmentation}
-\input{Chapters/integration}
+
+
+% Copied from notebooks/Group17_Clustering.ipynb; wording unchanged.
+
+
+% Notebook Markdown cell 60
+\subsection*{15. Bringing Behaviour and Value together}
+
+Each member now has two labels: one for how they use the workspace and one for their revenue and renewal history. Crossing the labels lets us ask questions that either model alone would miss. For example, how many occasional visitors still contribute substantial revenue?
+
+
+% Notebook Markdown cell 61
+\subsubsection*{15.1 How the two sets of groups overlap}
+
+The counts give the number of members in each combination. The row percentages answer a different question: within one Behaviour group, what share belongs to each Value group? The final table expresses each combination as a share of all members.
+
+\input{NotebookOutputs/cell_62}
+
+% Notebook Markdown cell 64
+\subsubsection*{15.2 Looking at the 21 combinations}
+
+All 21 combinations occur in the data. We compare their size, revenue, renewals and service use to decide where separate business profiles would be useful and where a shared approach would make sense.
+
+\input{NotebookOutputs/cell_65}
+
+% Notebook Markdown cell 66
+\subsubsection*{15.3 Where behaviour and value overlap}
+
+High-value repeat members make up 24.83\% of the dataset. That share rises to 42.80\% among Meeting and Guest Users, 42.24\% among Meeting Room Specialists and 40.03\% among Guest-Oriented Users. For Occasional Workspace Users it falls to 15.88\%.
+
+Attendance alone still misses some important members. High-value occasional users average just 0.27 visits per week, yet account for 10.72\% of recorded revenue. High-value meeting-room specialists account for 21.03\% of revenue from only 4.98\% of members. At the other end, regular and occasional workspace users in V0 together make up 48.79\% of members and contribute about 13.20\% of revenue.
+
+
+% Notebook Markdown cell 67
+\subsubsection*{15.4 From 21 combinations to seven business segments}
+
+We used explicit rules to simplify the 21 combinations. Within V0 and V1, we grouped members who use add-ons and kept their original Behaviour labels for service-specific offers. We kept regular and occasional workspace users separate because they visit at different rates. We put all V2 members in one segment while the reason for their near-zero recorded revenue remains open.
+
+\begingroup
+\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Segment & Customer profile & Original combinations \\
+\midrule
+S1 & High-Value Service Users & B1\_V1, B2\_V1, B3\_V1, B4\_V1, B6\_V1 \\
+S2 & High-Value Regular Users & B0\_V1 \\
+S3 & High-Value Occasional Users & B5\_V1 \\
+S4 & Service Users with Limited Renewals & B1\_V0, B2\_V0, B3\_V0, B4\_V0, B6\_V0 \\
+S5 & Regular Workspace Users & B0\_V0 \\
+S6 & Occasional Workspace Users & B5\_V0 \\
+S7 & Near-Zero Recorded Value & All V2 combinations \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+
+% Notebook Markdown cell 69
+\subsubsection*{15.5 How to read the segment map}
+
+Follow a Behaviour row across the three Value columns. Each cell gives the member count, and its colour shows which final segment those members joined.
+
+\input{NotebookOutputs/cell_70}
+
+% Notebook Markdown cell 71
+\subsubsection*{15.6 Comparing the seven segments}
+
+The tables bring together attendance, add-on use, renewals and recorded revenue for each segment. The revenue index divides the segment's share of revenue by its share of members. An index of 2, for example, means the segment accounts for twice its share of members in recorded revenue.
+
+\input{NotebookOutputs/cell_72}
+
+% Notebook Markdown cell 73
+\subsubsection*{15.7 Where recorded revenue is concentrated}
+
+High-Value Service Users (S1) account for 11.35\% of members and 45.76\% of recorded lifetime revenue. Occasional Workspace Users (S6), the largest segment, account for 27.78\% of members and 6.36\% of revenue. These comparisons depend on revenue coverage and the length of time members have had to accumulate revenue.
+
+
+% Notebook Markdown cell 75
+\subsubsection*{15.8 Reading the six features together}
+
+Each row shows one final segment across the six model inputs. Read across a row to see which features distinguish that segment, or down a column to compare segments on the same measure. Zero marks the overall average on the transformed scale.
+
+\input{NotebookOutputs/cell_76}
+
+
 
 \pageheading{Validation and reliability}
-\input{Chapters/stability}
-\input{Chapters/validation}
+
+% Copied from notebooks/Group17_Clustering.ipynb; wording unchanged.
+
+
+% Notebook Markdown cell 34
+\subsection*{13. Would we find the same groups in a different sample?}
+
+We repeated the fit 20 times for the two K-means++ solutions we wanted to use: seven Behaviour groups and three Value groups. Each time, we drew 80\% of eligible members without replacement, then repeated median imputation, the log transformation and scaling on that sample before fitting the model.
+
+For the sampled members, we compared the new assignments with their assignments in the full dataset. We used the Adjusted Rand Index (ARI), which measures agreement even when cluster numbers change between fits. A score of 1 means the two fits group exactly the same members together.
+
+
+% Notebook Markdown cell 36
+\subsubsection*{13.1 Agreement across the 20 samples}
+
+The table gives the average ARI and its standard deviation for each model. The minimum shows how far agreement fell in the least consistent sample.
+
+\input{NotebookOutputs/cell_37}
+
+% Notebook Markdown cell 38
+\subsubsection*{13.2 Variation between samples}
+
+Each boxplot shows the 20 scores for one model. Read the vertical scale alongside the table above, since even a narrow range of scores can look spread out when plotted.
+
+\input{NotebookOutputs/cell_39}
+
+% Notebook Markdown cell 40
+\subsubsection*{13.3 What the stability scores tell us}
+
+Behaviour had a mean ARI of 0.9955 and a minimum of 0.9910. Value had a mean of 0.9995 and a minimum of 0.9987. Both models recovered nearly the same groups after we left out one fifth of the members and repeated preprocessing. This check covers the two selected K-means++ fits. We only compared Ward and the other cluster counts on the full dataset.
+
+% Copied from notebooks/Group17_Clustering.ipynb; wording unchanged.
+
+
+% Notebook Markdown cell 77
+\subsection*{16. Checking the relationship between Behaviour and Value}
+
+\subsubsection*{16.1 Are the two labels associated?}
+
+If the labels were independent, each Behaviour group would have roughly the same mix of Value groups. We compared the observed counts with the counts expected under independence using a chi-square test at the 5\% level.
+
+The test found an association (\ensuremath{\chi}\textsuperscript{2} = 863.73, 12 degrees of freedom, p \textless{} 0.001). Its strength was modest (Cramér's V = 0.167). Knowing how someone uses the workspace tells us something about their financial profile, but there is still considerable variation within each Behaviour group. The test assumes independent member records, which may be an issue when several members share an account.
+
+
+% Notebook Markdown cell 79
+\subsubsection*{16.2 Which combinations occur more or less often than expected?}
+
+A positive adjusted residual means that a combination contains more members than we would expect if Behaviour and Value were independent. A negative one means it contains fewer. Since we examine all 21 cells, we use a Bonferroni correction when flagging the largest departures.
+
+\input{NotebookOutputs/cell_81}
+
+% Notebook Markdown cell 83
+\subsubsection*{16.5 Which membership plans do the segments use?}
+
+The percentages use members with a known plan in each segment. For example, 55.89\% of Occasional Workspace Users (S6) with a known plan have a hot-desk membership. Among Regular Workspace Users (S5), flex is the most common plan at 46.90\%. These figures describe the mix of plans within each group and leave open why members chose those plans.
+
+\input{NotebookOutputs/cell_84}
+
+
