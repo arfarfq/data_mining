@@ -1,5 +1,77 @@
-\pageheading{Methodology and experimental design}
+% Copied from notebooks/Group17_Clustering.ipynb; wording unchanged.
+\subsection{Clustering}
 
-\subsection{Why this preprocessing baseline?}
+% Notebook Markdown cell 23
+\subsubsection{Choosing a Clustering Methods}
+K-means, K-means++ and Ward Clustering were implemented for  the Behaviour and Value perspectives independently. For each clustering method, clusters were computed, ranging from 2 to 8 clusters. Each of the K-means based clusters ran 20 times for each value of K. The solution with the lowest SSE (explain) was retained as the favourite. Ward's hierarchy was fitted once per perspective and evaluated at K=2 through 8. As the algorithm eventually creates a cluster containing all observations, the algorithm needs to only run once and the cut decisions decide how many resulting clusters there will be. [PERHAPS DENDOGRAM]
 
-\subsection{Selection and integration rules}
+
+The clustering methods were evaluated with the metrics in Table~\ref{MetricTable}
+
+\begingroup
+\small
+\label{MetricTable}
+\begin{tabularx}{\linewidth}{@{}p{0.29\linewidth}Y@{}}
+
+\toprule
+Metric & Interpretation \\
+\midrule
+Sum of Squared Errors (SSE) & Measures the total squared differences between observed and predicted values. Lower values indicate more compact clusters. \\
+R\textsuperscript{2} & Measures the proportion of total variability explained by the clusters. \\
+Silhouette coefficient & Measures the coherence of clusters where higher values are preferable. \\
+Cluster size distribution & Assesses the relative size and practical relevance of each cluster. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+
+SSE and R\textsuperscript{2} were evaluated using all eligible 15,448 members, whereas silhouette coefficients were calculated using only a random sample of 2,000. This was done to reduce computational costs. The same sample was used for each evaluation to ensure comparability.
+
+Generally, R2\textsuperscript{2} is proportional, and SSE is inversely proportional to cluster count. That is, as the number of clusters increases, SSE generally decreases and \(R^2\) generally increases. Cluster count was optimised to the point where adding more clusters yielded only small improvements. These diminishing returns were evaluated alongside to other metrics such as silhouette scores, cluster sizes, and the usefulness of the resulting groups for business interpretation. 
+
+\subsubsection{Visual Evaluation of Clustering Solutions}
+In additional top the numerical results previously presented, it is helpful to assess the mosy suitable clusters visually.
+
+\begin{itemize}
+\item \textbf{Elbow method (SSE):} The elbow method identifies the point at which increasing the number of clusters produces diminishing returns of within-cluster variability. It is done by identiying the 'elbow' shaped bend in the plot. 
+
+\item \textbf{Explained variance (R\textsuperscript{2}):} Evaluates how much of the variability is explained by the increase of amount of clusters.
+
+\item \textbf{Average silhouette coefficient:} Calculates the silhouette coefficient for each observation and plots the average for each number of clusters to compare cohesion and separation across clustering methods.
+
+\item \textbf{Ward dendrograms:} Depicts the hierarchical merging process of the Ward algorithm. It highlights large merge distances that can be suitable boundaries.
+
+\end{itemize}
+These diagnostics were evaluated across solutions ranging from 2 to 8 clusters.
+
+\input{NotebookOutputs/cell_26}
+
+% Notebook Markdown cell 27
+\subsubsection*{11.1 Silhouette Band Plots}
+
+Silhouette band plots were generated for selected K-means++ solutions
+using the same random sample of 2,000 members to assess cluster sizes,
+cohesion and separation.
+
+The following candidate solutions were examined:
+
+\begin{itemize}
+\item \textbf{Behaviour:} K = 3, 4, 5 and 6.
+\item \textbf{Value:} K = 3, 4, 5 and 6.
+
+\end{itemize}
+The plots can be interpreted as follows:
+
+\begin{itemize}
+\item \textbf{Band thickness:} Represents the number of sampled observations
+  assigned to each cluster.
+\item \textbf{Bar length:} Indicates how well each observation fits its assigned
+  cluster. Higher positive values indicate better separation.
+\item \textbf{Solid vertical line:} Represents a silhouette coefficient of zero.
+  Negative values suggest that observations may fit another cluster better.
+\item \textbf{Dashed vertical line:} Represents the average silhouette coefficient
+  across the sampled observations.
+\end{itemize}
+
+\input{NotebookOutputs/cell_28}
+

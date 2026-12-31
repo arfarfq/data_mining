@@ -1,0 +1,323 @@
+{
+  "notebook": "notebooks/Group17_Clustering.ipynb",
+  "notebook_sha256": "f3af1943dae2f0c8cb73f670a16845058bea625b193df585b25c5cc3db3e2e46",
+  "outputs": [
+    {
+      "cell": 4,
+      "output": 0,
+      "type": "summary"
+    },
+    {
+      "cell": 13,
+      "output": 0,
+      "type": "table",
+      "caption": "Missing clustering inputs and baseline fill medians",
+      "columns": null,
+      "saved_rows": 6
+    },
+    {
+      "cell": 17,
+      "output": 0,
+      "type": "table",
+      "caption": "Data preparation summary",
+      "columns": null,
+      "saved_rows": 7
+    },
+    {
+      "cell": 19,
+      "output": 1,
+      "type": "figure",
+      "file": "Graphics/notebook_outputs/cell_19_1.png",
+      "sha256": "e4293b4d53d9b8e85b68f1f6c2cf8b1716530ec52ebd4927fcd3db9170db9858",
+      "caption": "Distributions of the observed clustering features"
+    },
+    {
+      "cell": 21,
+      "output": 0,
+      "type": "table",
+      "caption": "Median and KNN imputation: hidden-value reconstruction errors",
+      "columns": null,
+      "saved_rows": 10
+    },
+    {
+      "cell": 26,
+      "output": 0,
+      "type": "figure",
+      "file": "Graphics/notebook_outputs/cell_26_0.png",
+      "sha256": "b485fb0c476e2233853bc435ae3101ebaa315a37900a0394c49aa98c8aa8b9ae",
+      "caption": "SSE, explained variance and silhouette across candidate cluster counts"
+    },
+    {
+      "cell": 28,
+      "output": 0,
+      "type": "figure",
+      "file": "Graphics/notebook_outputs/cell_28_0.png",
+      "sha256": "9f3cbe38a575dad8ec2268e37e4a70998cb68e97ba8cb622e016e52474b7a740",
+      "caption": "Behaviour: silhouette bands for the saved candidate solutions"
+    },
+    {
+      "cell": 28,
+      "output": 1,
+      "type": "figure",
+      "file": "Graphics/notebook_outputs/cell_28_1.png",
+      "sha256": "a09c4d85a84005ef61529fa067d4fc58f54f665c3a42ba6455695e8825ac2399",
+      "caption": "Value: silhouette bands for the saved candidate solutions"
+    },
+    {
+      "cell": 32,
+      "output": 1,
+      "type": "table",
+      "caption": "Behaviour: marginal gains from an additional cluster",
+      "columns": [
+        "k",
+        "SSE reduction (%)",
+        "R2 gain (pp)",
+        "silhouette",
+        "Silhouette change"
+      ],
+      "saved_rows": 7
+    },
+    {
+      "cell": 32,
+      "output": 3,
+      "type": "table",
+      "caption": "Value: marginal gains from an additional cluster",
+      "columns": [
+        "k",
+        "SSE reduction (%)",
+        "R2 gain (pp)",
+        "silhouette",
+        "Silhouette change"
+      ],
+      "saved_rows": 7
+    },
+    {
+      "cell": 37,
+      "output": 1,
+      "type": "table",
+      "caption": "Behaviour: stability across 20 samples",
+      "columns": [
+        "method",
+        "k",
+        "mean_ARI",
+        "std_ARI",
+        "min_ARI",
+        "max_ARI"
+      ],
+      "saved_rows": 1
+    },
+    {
+      "cell": 37,
+      "output": 3,
+      "type": "table",
+      "caption": "Value: stability across 20 samples",
+      "columns": [
+        "method",
+        "k",
+        "mean_ARI",
+        "std_ARI",
+        "min_ARI",
+        "max_ARI"
+      ],
+      "saved_rows": 1
+    },
+    {
+      "cell": 39,
+      "output": 0,
+      "type": "figure",
+      "file": "Graphics/notebook_outputs/cell_39_0.png",
+      "sha256": "5b4d7c1f1641da8e9d7aca63df16116c652f5f1e17a65b77d3fa6024fd9854bb",
+      "caption": "Variation in Adjusted Rand Index across the 20 resamples"
+    },
+    {
+      "cell": 44,
+      "output": 1,
+      "type": "table",
+      "caption": "Behaviour cluster sizes",
+      "columns": null,
+      "saved_rows": 7
+    },
+    {
+      "cell": 44,
+      "output": 3,
+      "type": "table",
+      "caption": "Value cluster sizes",
+      "columns": null,
+      "saved_rows": 3
+    },
+    {
+      "cell": 47,
+      "output": 1,
+      "type": "table",
+      "caption": "Behaviour clusters: observed mean profiles",
+      "columns": [
+        "Behavior_Cluster",
+        "avg_weekly_visits",
+        "meeting_room_hours",
+        "event_space_hours",
+        "guest_passes_issued"
+      ],
+      "saved_rows": 7
+    },
+    {
+      "cell": 47,
+      "output": 3,
+      "type": "table",
+      "caption": "Behaviour clusters: observed median profiles",
+      "columns": [
+        "Behavior_Cluster",
+        "avg_weekly_visits",
+        "meeting_room_hours",
+        "event_space_hours",
+        "guest_passes_issued"
+      ],
+      "saved_rows": 7
+    },
+    {
+      "cell": 48,
+      "output": 1,
+      "type": "table",
+      "caption": "Value clusters: observed mean profiles",
+      "columns": null,
+      "saved_rows": 3
+    },
+    {
+      "cell": 48,
+      "output": 3,
+      "type": "table",
+      "caption": "Value clusters: observed median profiles",
+      "columns": null,
+      "saved_rows": 3
+    },
+    {
+      "cell": 50,
+      "output": 0,
+      "type": "figure",
+      "file": "Graphics/notebook_outputs/cell_50_0.png",
+      "sha256": "418faab59c219b7a910384dc1939f506a8c3838d8e2e422c883c9bb381c439c3",
+      "caption": "Standardised mean profiles for the selected Behaviour and Value clusters"
+    },
+    {
+      "cell": 57,
+      "output": 0,
+      "type": "figure",
+      "file": "Graphics/notebook_outputs/cell_57_0.png",
+      "sha256": "45b001ccfea685b568691bce2d7a1670288cc3f43ae999061186aca3192d66fe",
+      "caption": "Member share and recorded revenue share by perspective"
+    },
+    {
+      "cell": 59,
+      "output": 0,
+      "type": "table",
+      "caption": "Zero-revenue diagnostics by Value cluster",
+      "columns": [
+        "Value_Cluster",
+        "Members",
+        "Zero_Revenue_Pct",
+        "Missing_Revenue",
+        "Renewed_Pct",
+        "Mean_Weekly_Visits"
+      ],
+      "saved_rows": 3
+    },
+    {
+      "cell": 62,
+      "output": 1,
+      "type": "table",
+      "caption": "Behaviour and Value: member counts",
+      "columns": null,
+      "saved_rows": 7
+    },
+    {
+      "cell": 62,
+      "output": 3,
+      "type": "table",
+      "caption": "Value composition within each Behaviour cluster (%)",
+      "columns": null,
+      "saved_rows": 7
+    },
+    {
+      "cell": 62,
+      "output": 5,
+      "type": "table",
+      "caption": "Behaviour and Value combinations: share of all members (%)",
+      "columns": null,
+      "saved_rows": 7
+    },
+    {
+      "cell": 65,
+      "output": 1,
+      "type": "table",
+      "caption": "Key profiles of the 21 Behaviour and Value combinations",
+      "columns": [
+        "Combination",
+        "Member_Share_%",
+        "Revenue_Share_%",
+        "Mean_Renewals",
+        "Weekly_Visits"
+      ],
+      "saved_rows": 21
+    },
+    {
+      "cell": 70,
+      "output": 0,
+      "type": "figure",
+      "file": "Graphics/notebook_outputs/cell_70_0.png",
+      "sha256": "94ee97594573ed6177333e67ec041399bf5a6c76e00192a1a2a50c0cd1932784",
+      "caption": "Mapping the 21 combinations to the seven final business segments"
+    },
+    {
+      "cell": 72,
+      "output": 1,
+      "type": "table",
+      "caption": "Final segments: financial characteristics",
+      "columns": [
+        "Final_Segment",
+        "Member_Share_%",
+        "Revenue_Share_%",
+        "Revenue_Index",
+        "Median_Revenue",
+        "Mean_Renewals"
+      ],
+      "saved_rows": 7
+    },
+    {
+      "cell": 72,
+      "output": 3,
+      "type": "table",
+      "caption": "Final segments: behavioural characteristics",
+      "columns": [
+        "Final_Segment",
+        "Weekly_Visits",
+        "Meeting_Hours",
+        "Event_Hours",
+        "Guest_Passes"
+      ],
+      "saved_rows": 7
+    },
+    {
+      "cell": 76,
+      "output": 0,
+      "type": "figure",
+      "file": "Graphics/notebook_outputs/cell_76_0.png",
+      "sha256": "f10151a7537313ee3c4186d8f40d369581e11e4613a40eb70fe1af008649bcf1",
+      "caption": "Standardised profiles of the seven final segments"
+    },
+    {
+      "cell": 81,
+      "output": 0,
+      "type": "figure",
+      "file": "Graphics/notebook_outputs/cell_81_0.png",
+      "sha256": "5d7094f19bd72365eb553330873307844f4b1cb4efaa08bb5faf3218a1eacb30",
+      "caption": "Adjusted residuals and departures from independence"
+    },
+    {
+      "cell": 84,
+      "output": 2,
+      "type": "figure",
+      "file": "Graphics/notebook_outputs/cell_84_2.png",
+      "sha256": "5b7ff3672f5a58f25f431f7e6e0374296e517d0ddc536b80bb0ce07041f50497",
+      "caption": "Membership plan mix of the seven final segments"
+    }
+  ]
+}

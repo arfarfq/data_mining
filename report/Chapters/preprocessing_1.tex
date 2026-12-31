@@ -1,0 +1,87 @@
+% Copied from notebooks/Group17_Clustering.ipynb; wording unchanged.
+\subsection{Preprocessing for clustering}
+\label{sec:preprocessing}
+
+% Notebook Markdown cell 14
+\subsection*{7. Data Transformation and Standardisation}
+
+Two distinct matrices were created for the Behaviour and Value perspectives. This allowed independent clustering at a later stage. Two approaches were considered to reduce the effect of extreme values:
+
+\begin{itemize}
+\item \textbf{Logarithmic transformation:} \texttt{log1p} was applied to
+  visit frequency, additional service consumption and lifetime revenue. It was specifically chosen as it reduces skewness while preserving zeros. This was considered the baseline perspective. 
+
+\item \textbf{Capping:} The alternate perspective capped values that exceeded the 99th percentile. Threshold were calculated from observed data before imputation. The 99th percentile was selected to cap highest 1\% of data at the 99th percentile.
+
+\end{itemize}
+The renewal count feature was left untransformed. This decision was to preserve the destinction between successive renewals.  
+
+Next, features were standardised using the \texttt{StandardScaler}. Standardisation was necessary to limit the impact of features unit scaling havingf a disproportionate impact on distance calculations. 
+
+Lastly, spearman correlations between features in each persepctive.
+
+
+% Notebook Markdown cell 16
+\subsection*{8. Data Preparation Checks}
+
+Before analysis can begin, validations checks were conducted to confirm consistency and data integrity.
+
+The checks included verification that:
+
+\begin{itemize}
+\item Identifiers were unique and aligned
+\item Negative numbers were removed
+\item Imputation preserved inital observations, including zeros
+\item Preprocessing produces complete and finite feature matrices
+\item Eligible members were present in both segmentation perspectives
+
+\end{itemize}
+Lastly, a summary was generated that reported on which member were included and exlcuded, imputed observations and data quality flags
+
+\input{NotebookOutputs/cell_17}
+
+% Notebook Markdown cell 18
+\subsection*{9. Feature Distribution and Missing Value Analysis}
+
+The distributions of the six selected clustering features were examined for potential outliers, missing values and other relationships.
+
+The perspectives contain the following:
+
+\begin{itemize}
+\item \textbf{Behaviour:} Includes attendance frequency alongside the usage of meeting rooms, event spaces and guest passes.
+
+\item \textbf{Value:} Includes features relating to members' financial contribution and renewal behaviour.
+
+\end{itemize}
+Outliers were identified as values that lay outside the 1.5 \ensuremath{\times} Interquartile Range (IQR) rule,  specifically Q1 \ensuremath{-} 1.5 \ensuremath{\times} IQR or above Q3 + 1.5 \ensuremath{\times} IQR. Despite this, outliers were retained as some services exhibited a high proportion of zeros which may produce a zero, or very small, IQR resulting in incorrectly falgging or deleteing valid observations. 
+
+Log-transformed histograms were plotted to help visualise feature distributions. Spearman correlations were calculated to assess potential
+redundancies between features.
+
+\input{NotebookOutputs/cell_19}
+
+% Notebook Markdown cell 20
+\subsubsection*{9.1 Comparison of Median and KNN Imputation}
+
+Median imputation and K-Nearest Neighbours (KNN) Imputation, using five neighbours, were compared. This was done to see if any method prevailed in being objectively better at estimating missing values.  
+
+The test was conducted by hiding randomly 5\% of observed values for features that contained missing values. Each method was tested on how well it could recover the artifical missing value. They were both evaluated using the same masked observations.
+
+KNN was applied on the log-transformed standardised features - again to limit the affects of unequal scaling and outliers. The algorithm was also applied seperately within each segmentation perspective, ensuring that missing values were estimated using only features from their respective perspective.
+
+The performance of imputation was evaluated using the following metrics:
+
+\begin{itemize}
+\item \textbf{MAE:} Average absolute estimation error.
+\item \textbf{RMSE:} Assigns greater weight to larger estimation errors.
+\item \textbf{Log MAE:} Measures absolute errors while reducing the influence of extreme values.
+
+\end{itemize}
+Lower error metrics indicate better estimation accuracy. It is worth noting that random masking may not uncover underlying patterns in missingness in the dataset.
+
+\input{NotebookOutputs/cell_21}
+
+% Notebook Markdown cell 22
+\textbf{Interpretation of this run.} KNN lowers the error in the hidden cell for revenue and renewals, but the error in log space is greater for all three service quantities. The median imputaion method is clear and maintains the distinction between unknown amounts using
+the imputation flags. It cannot be defended on the grounds that the service used
+for missing values is equal to zero.

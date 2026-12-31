@@ -24,7 +24,7 @@ Value     & Lifetime revenue (EUR) & 859.22 \\
 In total, seven members lacked both of the Value inputs. That is, their median imputation gave the same resulting Value profile, with EUR~859.22 in revenue and zero renewals. Their Value profile depended entirely on median imputation. On the other hand, average weekly visits was observed for every eligible member. Behaviour assignment, therefore, always had one recorded input at a minimum.
 
 \subsubsection{Validation of the imputation method}
-To evaluate the imputation method, median and K-Nearest Neighbour (KNN) imputation were tested.  Approximately 5\% of observed values were hidden in each input that had missing data. Each imputation method was tested on how well it could recover the missing value. Both methods used the same hidden entries and were fitted using the same set of remaining observations. KNN used log-transformed, standardised inputs within each perspective. Estimates were then converted back to the original units to be evaluated. 
+To evaluate the imputation method, median and K-Nearest Neighbour (KNN) with five neighbours were compared as imputations methods.  Approximately 5\% of observed values were hidden in each input that had missing data. Each imputation method was tested on how well it could recover the missing value. Both methods used the same hidden entries and were fitted using the same set of remaining observations. KNN used log-transformed, standardised inputs within each perspective. Estimates were then converted back to the original units to be evaluated. 
 \begin{table}[htbp]
 \centering\smalltable
 \caption{Reconstruction of hidden values. Mean absolute error (MAE) is expressed in each input's original units. Lower values indicate more accurate estimates.}
@@ -50,9 +50,9 @@ Observed service usage was heavily concentrated around zero with a long upper ta
 \label{fig:preparation-distributions}
 \end{figure}
 
-A baseline $\log(1+x)$ transformation was applied to average weekly visits, the three service quantities and lifetime revenue. This transformation preserved zeros and compressed the differences at the upper end of each distribution. Next, the inputs were centred on their means and scaled to local unit variance. This was done to ensure measurement scaling do not dominate  Euclidean distances simply because of their units.
+A baseline $\log(1+x)$ transformation was applied to average weekly visits, the three service quantities and lifetime revenue. This transformation preserved zeros and compressed the differences at the upper end of each distribution. Renewal count was left untransformed before standardisation to preserve equal spacing between successive counts. Next, the inputs were centred on their means and scaled to local unit variance using \texttt{StandardScaler}.. This was done to ensure measurement scaling do not dominate  Euclidean distances simply because of their units.
 
-An alternative perspective was also generated, in which a separate upper limit of the 99th percentile was applied across the inputs. This occurred before standardisation (Table~\ref{tab:preparation-caps}). Observations that crossed this maximum where given the same value. Their ordering was preserved by the logarithmic treatment. 
+In the alternative preprocessing approach, each of the five log-transformed inputs was capped at its own 99th percentile, calculated from observed values before imputation. This occurred before standardisation (Table~\ref{tab:preparation-caps}). Observations that crossed this maximum where given the same value as that of the 99th percentile. Their ordering was preserved by the logarithmic treatment. 
 
 \begin{table}[htbp]
 \centering\smalltable
