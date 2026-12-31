@@ -44,7 +44,7 @@ KNN's greatest improvement was for renewal where it reduced MAE from 0.965 to 0.
 \subsubsection{Transformation and scaling}
 \label{sec:preparation-transformation}
 Observed service usage was heavily concentrated around zero with a long upper tail, depicted in Figure~\ref{fig:preparation-distributions}. Event-space hours and guest passes even exhibited a 75th percentile still at zero. Limiting outliers based on a proportion of the interquartile range would therefore flag every positive value for these two inputs. 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
 \centering\includegraphics[width=.94\linewidth]{Graphics/analysis/clustering_input_distributions.png}
 \caption{Distributions of the six observed clustering inputs on a logarithmic scale. Renewal counts are shown on this scale for display only.}
 \label{fig:preparation-distributions}
@@ -54,7 +54,7 @@ A baseline $\log(1+x)$ transformation was applied to average weekly visits, the 
 
 In the alternative preprocessing approach, each of the five log-transformed inputs was capped at its own 99th percentile, calculated from observed values before imputation. This occurred before standardisation (Table~\ref{tab:preparation-caps}). Observations that crossed this maximum where given the same value as that of the 99th percentile. Their ordering was preserved by the logarithmic treatment. 
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering\smalltable
 \caption{Thresholds for the alternative capping treatment, in the original units. Counts refer to observed entries above each threshold.}
 \label{tab:preparation-caps}
