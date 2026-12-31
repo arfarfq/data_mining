@@ -1,151 +1,86 @@
 \section{Results and validation}
 \label{sec:results}
-
-\textbf{Provisional results.} Findings describe the saved baseline run with 15,448 members. The current notebook additionally excludes false service flags with nonzero usage; saved outputs predate that change. Counts, profiles and validation require confirmation through a complete rerun before final submission.
+Results describe the current saved notebook run with 15,393 eligible members. Both perspectives use the same members. Original-unit profiles exclude missing observations separately for each variable; imputed values are used for modelling only.
 
 \subsection{Model comparison and selection}
 \label{sec:results-selection}
-K-means++ with seven Behaviour clusters and three Value clusters balanced fit, separation and interpretability. Table~\ref{tab:selected-model-comparison} compares configurations at the retained counts. SSE and $R^2$ use all baseline members; silhouette uses the common 2,000-member sample.
+K-means++ supplies seven Behaviour and three Value groups. Table~\ref{tab:selected-model-comparison} reports the direct methods at these counts; Appendix~E gives the full two-to-eight comparison. SSE and $R^2$ use all eligible members; silhouettes use the common 2,000-member sample.
 
-\begin{table}[htbp]
-\centering\smalltable
-\caption{Algorithm comparison at the selected cluster counts in the saved baseline run.}
-\label{tab:selected-model-comparison}
-\begin{tabularx}{\linewidth}{@{}lYrrrr@{}}
-\toprule
-Perspective & Configuration & $K$ & SSE & $R^2$ (\%) & Silhouette \\
-\midrule
-Behaviour & Ward & 7 & 13,622.01 & 77.96 & 0.4922 \\
-Behaviour & K-means random & 7 & 13,028.30 & 78.92 & 0.5032 \\
-Behaviour & K-means++ & 7 & 12,349.04 & 80.02 & 0.5070 \\
-\addlinespace
-Value & Ward & 3 & 9,257.66 & 70.04 & 0.5651 \\
-Value & K-means random & 3 & 9,185.91 & 70.27 & 0.5655 \\
-Value & K-means++ & 3 & 9,185.91 & 70.27 & 0.5655 \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\input{NotebookOutputs/current_selected_models}
 
-\textbf{Behaviour.} Moving from six to seven clusters reduced SSE by 12.51\%, increased $R^2$ from 77.16\% to 80.02\%, and improved silhouette from 0.4982 to 0.5070. Eight clusters added only 1.73 percentage points of explained variance and lowered silhouette to 0.4410. Two clusters achieved a higher silhouette of 0.5370 but explained only 34.25\% of variation. Seven clusters offered more detailed service profiles and outperformed Ward and random initialisation at the same count. Cluster shares ranged from 3.40\% to 39.87\%, with negative silhouettes for 1.40\% of sampled members.
+For Behaviour, moving from six to seven K-means++ groups reduces SSE by 12.58\%, raises explained variation from 77.21\% to 80.08\%, and increases silhouette from 0.5126 to 0.5298. Eight groups add 1.73 percentage points of explained variation but lower silhouette to 0.4774. Two groups have a higher silhouette (0.5438), but explain only 34.33\% of variation. Seven retain distinct service-use patterns; group shares range from 3.42\% to 39.82\%, with 1.75\% negative sampled silhouettes.
 
-\textbf{Value.} Moving from two to three clusters reduced SSE by 49.74\%, increased $R^2$ from 40.85\% to 70.27\%, and improved silhouette from 0.4288 to 0.5655. Random initialisation matched these scores, while Ward was similar. Eight clusters achieved a slightly higher silhouette of 0.5736; three were retained for simpler interpretation rather than maximum separation. The smallest group represented 11.79\% of members, and 0.40\% of sampled members had negative silhouettes.
+For Value, moving from two to three groups reduces SSE by 49.71\%, raises explained variation from 40.86\% to 70.26\%, and increases silhouette from 0.4438 to 0.5698. Random initialisation matches these scores. Three groups provide interpretable revenue and renewal profiles, with 0.50\% negative sampled silhouettes.
+
+\subsubsection{Supporting SOM comparison}
+Separate $25\times25$ hexagonal self-organising maps use the same prepared perspective inputs, 20,000 updates, sigma 3.0, learning rate 0.2 and seed 42. K-means and Ward group the trained neurons; each member receives their winning neuron's group. Scores are calculated on members, rather than neuron weights.
+
+At seven Behaviour groups, direct K-means++ has slightly higher silhouette than SOM + K-means (0.5298 versus 0.5267), lower SSE (12,267 versus 12,543), and fewer negative sampled scores (1.75\% versus 3.00\%). SOM + Ward has silhouette 0.4851. At three Value groups, SOM + Ward is marginally higher on silhouette (0.5700 versus 0.5698), while direct K-means++ has lower SSE and fewer negative scores than either SOM solution. These comparisons support retaining K-means++; SOM remains supporting evidence.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{Graphics/current_results/som_perspective_scores.png}
+\caption{Direct and SOM-based perspective comparisons across two to eight groups, evaluated on the same members and diagnostic sample.}
+\label{fig:current-som-comparison}
+\end{figure}
 
 \subsection{Behaviour and Value profiles}
 \label{sec:results-profiles}
-Summaries use cleaned observations in original units, excluding missing values separately by variable. Descriptive names retain cluster identifiers for traceability.
+\input{NotebookOutputs/current_perspective_profiles}
 
-\subsubsection{Behaviour}
-Regular Workspace Users (B0) and Occasional Workspace Users (B5) account for 71.31\% of members. Average weekly attendance differs at 2.41 and 0.60 visits, while median use of all three additional services is zero in both groups.
+Regular Workspace Users (B0) and Occasional Workspace Users (B5) account for 71.32\% of members. Their mean weekly visits differ (2.41 versus 0.60), while all three service medians are zero in both groups. The other Behaviour groups distinguish meeting-and-guest use, heavy multi-service use, meeting-room specialisation, meeting-and-event use, and guest-oriented use. B2 has positive medians for all three services: 113.95 meeting hours, 54.20 event hours and 45.50 guest passes.
 
-\begin{table}[htbp]
-\centering\smalltable
-\caption{Mean Behaviour profiles. Visits are weekly; service quantities retain source recording periods.}
-\label{tab:behaviour-profile-summary}
-\begin{tabularx}{\linewidth}{@{}lYrrrrr@{}}
-\toprule
-ID & Profile & Members (\%) & Weekly visits & Meeting hours & Event hours & Guest passes \\
-\midrule
-B0 & Regular Workspace Users & 31.44 & 2.41 & 0.28 & 0.10 & 0.08 \\
-B1 & Meeting and Guest Users & 4.54 & 2.94 & 170.48 & 0.06 & 48.73 \\
-B2 & Multi-Service Power Users & 3.40 & 1.68 & 175.86 & 75.79 & 61.53 \\
-B3 & Meeting Room Specialists & 11.80 & 3.07 & 108.36 & 0.06 & 0.13 \\
-B4 & Event and Meeting Users & 4.76 & 2.56 & 86.53 & 51.45 & 0.25 \\
-B5 & Occasional Workspace Users & 39.87 & 0.60 & 0.49 & 0.07 & 0.13 \\
-B6 & Guest-Oriented Users & 4.19 & 2.59 & 0.81 & 0.58 & 30.04 \\
-\bottomrule
-\end{tabularx}
-\end{table}
+V0 has median revenue \eur{594.05} and zero median renewals; few renewals may reflect limited membership exposure. V1 contributes 64.61\% of recorded revenue from 24.85\% of members. These are descriptive differences in model inputs, rather than independent validation. In V2, 1,732 of 1,810 members (95.69\%) have zero revenue and 47.47\% have positive renewals. Across all eligible members, 826 combine zero revenue with positive renewals. V2's rounded 0.00\% revenue share represents \eur{1,723.20}, rather than exact zero; billing attribution requires review.
 
-B1 combines meeting-room and guest use; B3 specialises in meeting rooms and has the highest attendance; B4 combines meeting and event use; B6 is guest-oriented. B2 has the highest mean use of all three additional services despite lower attendance. Positive B2 medians---113.95 meeting hours, 54.20 event hours and 45.50 guest passes---also support the multi-service profile.
-
-\subsubsection{Value}
-
-\begin{table}[htbp]
-\centering\smalltable
-\caption{Value profiles in the saved baseline run. Revenue summaries use observed lifetime revenue in EUR.}
-\label{tab:value-profile-summary}
-\begin{tabularx}{\linewidth}{@{}lYrrrr@{}}
-\toprule
-ID & Profile & Members (\%) & Mean revenue & Median revenue & Mean renewals \\
-\midrule
-V0 & Standard-Value, Low-Renewal Members & 63.39 & 3,603.84 & 594.05 & 0.30 \\
-V1 & High-Value Repeat Members & 24.83 & 17,399.45 & 6,742.26 & 2.84 \\
-V2 & Near-Zero Recorded Value Members & 11.79 & 0.97 & 0.00 & 1.01 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-V0 contains most members and has a median renewal count of zero. Limited renewals may reflect short membership exposure rather than weak retention. V1 contributes 64.58\% of observed revenue from 24.83\% of members, although revenue and renewals were clustering inputs and therefore do not independently validate the partition.
-
-In V2, 1,742 of 1,821 members (95.66\%) have zero revenue, while 47.46\% have positive renewals. Across the baseline population, 830 members combine zero revenue with positive renewals. Average V2 attendance of 1.59 weekly visits indicates continuing activity, but billing attribution and data quality require investigation. The rounded 0.00\% revenue share represents \eur{1,763}, rather than an exact zero.
-
-\subsection{Seven business segments}
+\subsection{Eight final Ward groups}
 \label{sec:results-integration}
-All 21 Behaviour--Value combinations occur. High-value repeat members account for 24.83\% overall, compared with 42.24\% of Meeting Room Specialists and 15.88\% of Occasional Workspace Users. The perspectives therefore provide complementary information.
+All 21 Behaviour--Value combinations occur. Ward groups their average prepared features as described in Section~\ref{sec:ward-integration}. The final labels C0--C7 replace the earlier seven business segments.
 
-Table~\ref{tab:segment-mapping} consolidates the combinations through business rules. Service-oriented groups are combined within V0 and V1, regular and occasional users remain separate, and all V2 members form S7. Original Behaviour labels remain available for service-specific targeting. This is a business consolidation rather than a separate clustering fit.
+\subsubsection{Selecting the final count}
+The SSE curve has an elbow around four groups. Eight groups explain more variation than four (57.31\% versus 41.84\%) and have higher silhouette (0.3526 versus 0.3288), but more negative sampled scores (3.80\% versus 2.90\%). Two groups have the highest silhouette (0.4749), while placing 91.81\% of members in one group.
 
-\begin{table}[htbp]
-\centering\smalltable
-\caption{Mapping from Behaviour--Value combinations to final business segments.}
-\label{tab:segment-mapping}
-\begin{tabularx}{\linewidth}{@{}lYY@{}}
-\toprule
-Segment & Profile & Original combinations \\
-\midrule
-S1 & High-Value Service Users & B1\_V1, B2\_V1, B3\_V1, B4\_V1, B6\_V1 \\
-S2 & High-Value Regular Users & B0\_V1 \\
-S3 & High-Value Occasional Users & B5\_V1 \\
-S4 & Service Users with Limited Renewals & B1\_V0, B2\_V0, B3\_V0, B4\_V0, B6\_V0 \\
-S5 & Regular Workspace Users & B0\_V0 \\
-S6 & Occasional Workspace Users & B5\_V0 \\
-S7 & Near-Zero Recorded Value & All V2 combinations \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Eight groups preserve practical distinctions. Four combine basic workspace users with 1,643 regular meeting-room users, whose median meeting use is 41.70 hours; the combined median is zero. Four also combine active zero-revenue guest-and-meeting users with low-use near-zero-revenue members, and combine different event-service patterns. Eight therefore balance fit and useful profiles, rather than maximising every score. Their customer-level SSE is 39,430.4557.
 
-The segment map shows combination counts and the resulting assignments.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{Graphics/current_results/ward_selection.png}
+\caption{Customer-level SSE, explained variation and sampled silhouette for cuts of the Ward combination hierarchy. Eight groups are retained.}
+\label{fig:current-ward-selection}
+\end{figure}
 
-\input{NotebookOutputs/cell_70}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{Graphics/current_results/ward_tree.png}
+\caption{Ward hierarchy of the 21 combination averages. Leaf labels identify Behaviour--Value combinations and their member counts; combination averages enter with equal weight.}
+\label{fig:current-ward-tree}
+\end{figure}
 
-S1 contributes 45.76\% of recorded revenue from 11.35\% of members, giving a revenue index of 4.03. S4 contributes a further 22.21\% despite averaging only 0.55 renewals. S3 contributes 10.72\% while averaging just 0.27 weekly visits, demonstrating that low attendance can coexist with substantial historical value. S6 is the largest segment but contributes only 6.36\% of revenue.
+\subsubsection{Final profiles and recorded revenue}
+\input{NotebookOutputs/current_final_summary}
+\input{NotebookOutputs/current_final_medians}
 
-\begin{table}[htbp]
-\centering\smalltable
-\caption{Segment size and revenue contribution. Coverage denotes observed revenue records; shares are rounded.}
-\label{tab:final-segment-summary}
-\begin{tabularx}{\linewidth}{@{}lYrrrr@{}}
-\toprule
-ID & Segment & Members & Member share (\%) & Revenue share (\%) & Revenue coverage (\%) \\
-\midrule
-S1 & High-Value Service Users & 1,753 & 11.35 & 45.76 & 88.88 \\
-S2 & High-Value Regular Users & 1,104 & 7.15 & 8.10 & 90.58 \\
-S3 & High-Value Occasional Users & 978 & 6.33 & 10.72 & 89.06 \\
-S4 & Service Users with Limited Renewals & 2,255 & 14.60 & 22.21 & 88.65 \\
-S5 & Regular Workspace Users & 3,246 & 21.01 & 6.84 & 92.54 \\
-S6 & Occasional Workspace Users & 4,291 & 27.78 & 6.36 & 94.97 \\
-S7 & Near-Zero Recorded Value & 1,821 & 11.79 & 0.00 & 100.00 \\
-\bottomrule
-\end{tabularx}
-\end{table}
+C0 is a broad, low-add-on-use group containing 62.31\% of members. C6 separates regular meeting-room use; C2 combines guests and meetings; C4 has heavy use of all three services; C7 combines events and meetings. C1 has low median service use and near-zero recorded revenue. C3 and C5 retain active service use despite exactly zero recorded revenue and positive median renewals. They require billing and linked-account checks before commercial targeting.
 
-Revenue coverage ranges from 88.65\% to 100.00\%. Missing revenue is excluded from summaries rather than treated as zero. Comparisons also depend on membership exposure and do not establish profitability or future value. The heatmap summarises segment differences across the six transformed inputs; zero marks the overall mean.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{Graphics/current_results/ward_profiles.png}
+\caption{Mean differences from the eligible population in transformed, standardised features, and final group sizes. These differences are descriptive, not significance tests.}
+\label{fig:current-ward-profiles}
+\end{figure}
 
-\input{NotebookOutputs/cell_76}
+C0 accounts for 31.96\% of recorded revenue, C6 for 27.20\%, C2 for 18.53\%, C7 for 13.73\% and C4 for 8.58\%. C1 contributes \eur{1,723.20}, rounded to 0.00\% of the total; C3 and C5 contribute exactly zero. Revenue coverage ranges from 88.08\% to 100.00\%. Missing revenue is excluded, rather than treated as zero. Historical revenue does not establish profitability or future value.
 
 \subsection{Validation and reliability}
 \label{sec:results-validation}
-\subsubsection{Subsampling stability}
-Across 20 repetitions with 80\% subsamples and refitted preprocessing, Behaviour achieved mean ARI 0.9955 (standard deviation 0.0031; minimum 0.9910), and Value achieved 0.9995 (standard deviation 0.0004; minimum 0.9987). Agreement was high under the tested perturbations. Testing covered only the selected configurations and baseline preprocessing, establishing neither temporal stability nor commercial effectiveness.
+\subsubsection{Perspective stability}
+Across 20 repetitions with 80\% subsamples and refitted preprocessing, Behaviour achieves mean ARI 0.9964 (standard deviation 0.0027; minimum 0.9917) and Value 0.9996 (standard deviation 0.0005; minimum 0.9986). These checks cover only the selected perspective K-means++ models. Stability of the complete Ward integration and SOM training remains untested.
 
 \subsubsection{Association between perspectives}
-Behaviour and Value assignments were associated ($\chi^2=863.73$, 12 degrees of freedom, $p<0.001$), with all expected frequencies at least 62.00. Cram\'er's V of 0.1672 indicates a modest relationship. Bonferroni-adjusted residuals show high-value members overrepresented in B1, B3, B4 and B6 and underrepresented in B5. No B2 combination exceeded the absolute threshold of 3.038.
+Behaviour and Value assignments are associated ($\chi^2=860.7551$, 12 degrees of freedom, $p<0.001$). The minimum expected frequency is 61.85 and Cram\'er's V is 0.1672, indicating a modest relationship. Bonferroni-adjusted residuals show high-value members overrepresented in B1, B3, B4 and B6 and underrepresented in B0 and B5. No B2 combination exceeds the absolute threshold of 3.038. Association does not establish causality or validate the final Ward solution; shared accounts may weaken independence.
 
-\input{NotebookOutputs/cell_81}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.90\linewidth]{Graphics/current_results/adjusted_residuals.png}
+\caption{Adjusted residuals for the Behaviour--Value table. Stars mark departures exceeding the Bonferroni-adjusted threshold.}
+\label{fig:current-association}
+\end{figure}
 
-Association does not establish causality or independently validate commercial actions. Shared accounts may weaken the assumption of independent records.
+\subsubsection{Final separation and external context}
+The final mean silhouette is 0.3526, with 3.80\% negative sampled scores, indicating overlap. C3 has only eight sampled members: its 25\% negative-score estimate represents two members and is uncertain. PCA, t-SNE and UMAP use the same sampled IDs to visualise the final assignments; they do not replace evaluation in the full feature space (Appendix~E).
 
-\subsubsection{External context}
-Mean age varies little across segments (34.59--35.09 years), and median colleagues equal zero throughout. Plan patterns are more distinct: among known tiers, 55.89\% of S6 hold hot-desk memberships and 46.90\% of S5 hold flex plans. Full-time membership is the largest S3 category at 32.64\%. These descriptive patterns do not establish plan mismatch or dissatisfaction; missing and unknown tiers are excluded.
-
-\input{NotebookOutputs/cell_84}
+Median age ranges from 34 to 36 years and median colleagues equal zero in every group. Team-account shares range from 24.6\% to 32.0\%. Among known plans, hot desk is most common in C0 (41.4\%), C4 (36.2\%) and C5 (28.1\%); flex leads in the other groups. Known-plan coverage ranges from 94.3\% to 99.6\%. These profiles do not establish plan mismatch or dissatisfaction.

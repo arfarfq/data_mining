@@ -87,4 +87,11 @@ Revenue share used total observed lifetime revenue; the revenue index divided re
 
 \subsection{Association between Behaviour and Value}
 \label{sec:association-methodology}
-A Pearson chi-square test assessed independence in the $7\times3$ assignment table at the 5\% significance level. Expected frequencies were checked against a minimum of five, and Cram\'er's V measured association strength. Adjusted standardised residuals identified departures from independence, with a two-sided Bonferroni correction across 21 cells giving an absolute threshold of 3.038. The test assumes independent records, potentially weakened by shared accounts, and does not independently validate the consolidated business segments.
+A Pearson chi-square test assessed independence in the $7\times3$ assignment table at the 5\% significance level. Expected frequencies were checked against a minimum of five, and Cram\'er's V measured association strength. Adjusted standardised residuals identified departures from independence, with a two-sided Bonferroni correction across 21 cells giving an absolute threshold of 3.038. The test assumes independent records, potentially weakened by shared accounts, and does not independently validate the final Ward groups.
+
+
+\subsection{Ward integration of the perspective assignments}
+\label{sec:ward-integration}
+The current notebook replaces the business-rule consolidation described above with Ward clustering. The selected K-means++ assignments still define seven Behaviour and three Value profiles. For each of their 21 populated combinations, we calculate the mean of the six transformed, standardised inputs. Ward linkage uses Euclidean distances between these combination averages, merging groups to minimise the increase in within-group squared variation. Each combination has equal initial weight, regardless of its member count. Each member receives their combination's final label; the integration cannot split a combination.
+
+Cuts of two to eight groups are evaluated in the combined six-feature space. SSE and $R^2$ use all 15,393 eligible members, after excluding two sparse records and 55 members with false service flags and nonzero usage. Silhouette uses the same 2,000 sampled members as the perspective diagnostics. The final count balances these scores, group sizes and useful differences in service use and recorded revenue.

@@ -1,0 +1,142 @@
+{
+  "notebook": "notebooks/Group17_Clustering_Code.ipynb",
+  "notebook_sha256": "c5ed752b8bb2507255abf24c0ec9c86c6cdbf6295ba7449a0caf0f3cca283a67",
+  "indexing": "zero-based cell and output indices",
+  "figures": [
+    {
+      "file": "Graphics/current_results/som_perspective_scores.png",
+      "cell": 56,
+      "output": 0,
+      "sha256": "52196ea3e18dbee48dc0bf0d71594c1bb1a0ed102ff69f916d15ed7bc1e8509d"
+    },
+    {
+      "file": "Graphics/current_results/ward_selection.png",
+      "cell": 91,
+      "output": 0,
+      "sha256": "e52ca57ccec9a37d2c1f4e8df539561d09625ac78dbaed348a2a64030d8943e4"
+    },
+    {
+      "file": "Graphics/current_results/ward_tree.png",
+      "cell": 91,
+      "output": 1,
+      "sha256": "1b233af842827ef6cafe803f74be32baefcb0cbd66fcf8552cfea9129f6a84be"
+    },
+    {
+      "file": "Graphics/current_results/ward_profiles.png",
+      "cell": 99,
+      "output": 2,
+      "sha256": "cb194b16f3963de5bc25637eed75ee75f8ac5cae8e58d9fbbd3b656dcb10242d"
+    },
+    {
+      "file": "Graphics/current_results/adjusted_residuals.png",
+      "cell": 87,
+      "output": 0,
+      "sha256": "66603784519ad87f6ee310f96fc8f64f2b8def89219b3de348d235b70406af22"
+    },
+    {
+      "file": "Graphics/current_results/ward_projections.png",
+      "cell": 95,
+      "output": 1,
+      "sha256": "f8d26f3d3612c957975a02c5b2cef41af10205d8668b6dce1c4e8d2e4a7966dc"
+    },
+    {
+      "file": "Graphics/current_results/ward_silhouette.png",
+      "cell": 97,
+      "output": 0,
+      "sha256": "bbddb06170a56029f13642612f3318fdcf932694afe5e35fef7f0a13dcad346d"
+    },
+    {
+      "file": "Graphics/current_results/ward_revenue.png",
+      "cell": 107,
+      "output": 0,
+      "sha256": "4f564bb05f2f1da0a7bee1019d8add864eeeaab0cc04dff1c7bad76f8020ee58"
+    },
+    {
+      "file": "Graphics/current_results/ward_plans.png",
+      "cell": 107,
+      "output": 1,
+      "sha256": "92cf37bcda73f0ace461ab89d232f2126c9bb997771b4aab342592af72134e38"
+    }
+  ],
+  "tables": [
+    {
+      "file": "NotebookOutputs/current_selected_models.tex",
+      "sources": [
+        [
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "NotebookOutputs/current_behaviour_comparison.tex",
+      "sources": [
+        [
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "NotebookOutputs/current_value_comparison.tex",
+      "sources": [
+        [
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "NotebookOutputs/current_perspective_profiles.tex",
+      "sources": [
+        [
+          63,
+          1
+        ],
+        [
+          64,
+          1
+        ],
+        [
+          64,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "NotebookOutputs/current_final_summary.tex",
+      "sources": [
+        [
+          93,
+          0
+        ],
+        [
+          99,
+          1
+        ],
+        [
+          103,
+          26
+        ]
+      ]
+    },
+    {
+      "file": "NotebookOutputs/current_final_medians.tex",
+      "sources": [
+        [
+          105,
+          0
+        ]
+      ]
+    },
+    {
+      "file": "NotebookOutputs/current_ward_scores.tex",
+      "sources": [
+        [
+          89,
+          2
+        ]
+      ]
+    }
+  ]
+}
