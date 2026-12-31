@@ -4,7 +4,7 @@
 
 Use [Group17_Clustering_Code.ipynb](../notebooks/Group17_Clustering_Code.ipynb) as the current source. The previous code notebook is saved as Group17_Clustering_Code_Backup.ipynb. K-means++ supplies seven Behaviour and three Value groups. Ward groups the populated combination averages into eight final segments. Behaviour and Value SOM maps remain supporting comparisons.
 
-The current update is compared with commit c3dd9f0. Positions below count cells from zero, including Markdown. The notebook now has saved outputs for every nonempty code cell, in execution order, with no saved errors. Syntax and notebook-format checks passed. Refresh the report exports from these results after checking the cell mappings.
+The renamed deliverable has the same 110 cell sources, execution counts and saved outputs as the reviewed Group17_Clustering.ipynb at commit 65efc6f. It has 55 code cells and no saved errors. Six nonempty setup cells (helpers, aliases and SOM settings) intentionally have no displayed output. Positions below count cells from zero, including Markdown. Refresh report exports only after replacing their old cell mappings.
 
 - [x] Keep the agreed preparation rule. Only the service-flag row changed in the Section 1 decision table.
 - [x] Keep source values and exclusion reasons in the audit. Exclude members whose flag says no while the recorded quantity is positive or negative. Keep yes with zero use for review.
@@ -42,6 +42,20 @@ The current update is compared with commit c3dd9f0. Positions below count cells 
 - [ ] **[Limitations](Chapters/Limitations.tex) and [conclusion](Chapters/Conclusion.tex).** Include the broad 62.3% group, small groups, overlap, sampled-score uncertainty, missing revenue, equal weighting of combination averages and untested final stability.
 - [ ] **Appendix.** Refresh cleaning decisions, missingness, coverage and final tables. Replace superseded business rules and S1+S4 experiments.
 
+## Proposed report structure for the updated notebook
+
+Use this order to bring the new preprocessing, SOM results and eight-group Ward solution into the report. Keep one main explanation for each step, and put detailed comparisons in the appendix where they interrupt the main story.
+
+1. **Executive summary.** State the goal, the 15,393-member modelling population, the two perspectives, the eight final Ward groups and the main customer findings. Use refreshed profiles and recorded-revenue shares. Mention that revenue records do not show profitability or prove that an offer will increase revenue.
+2. **Introduction and project questions.** Describe the segmentation goal and the questions the analysis answers. Briefly explain why Behaviour and Value are separate views.
+3. **Data cleaning and preparation.** Show the count from 15,465 source rows to 15,450 distinct members and then 15,393 eligible members. Explain the two sparse-record exclusions and the 55 false service flags with nonzero use. Describe the six inputs, median imputation, five log transforms, unlogged renewals and StandardScaler. Include missingness, imputation checks and before/after feature distributions.
+4. **Methods and model checks.** Explain K-means++ for the seven Behaviour and three Value groups, plus the comparable SOM runs on both views. Define SSE, R² and silhouette in plain language. Report the perspective stability results separately. Show how the two labels form 21 populated combinations and how their relationship was checked.
+5. **Choosing the final segments.** Explain that Ward clusters the standardized means of the populated Behaviour–Value combinations, then assigns each customer's combination label back to that customer. Show the k=2–8 comparison. Acknowledge the SSE elbow near four; explain that eight was retained for its richer profiles, highest silhouette among k=3–8 and higher explained variation, while noting its less balanced sizes and sampled silhouette limits.
+6. **Results and customer profiles.** First summarize the seven Behaviour and three Value profiles and what SOM maps add. Then present the eight Ward group counts, feature heatmap, PCA/t-SNE/UMAP views using the same sample, and per-group silhouette bands. Describe each final group using original-unit feature values and relevant customer context, plans and recorded-revenue shares.
+7. **Recommendations.** Link possible next steps to the eight profiles. Treat zero recorded revenue alongside active service use as a billing or account-linking question to investigate. Present commercial ideas as pilots to measure, not proven revenue improvements.
+8. **Limitations and conclusion.** Cover group overlap, the large C0 group, small C3/C5 groups, sampled silhouette estimates, missing revenue, equal weighting of populated combination averages and the lack of final Ward stability testing. Close with what the eight-group solution is useful for and what needs validation.
+9. **Appendix.** Put full candidate-score tables, detailed perspective profiles, the 21-combination counts, Ward tree, stability details, extra SOM maps and supporting customer-profile tables here when they are too detailed for the main discussion.
+
 ## Final decision after comparing four and eight groups
 
 - [x] Keep eight Ward groups after reviewing the four-versus-eight comparison. Remove the experimental Section 24 and explain the decision in Section 20.1.
@@ -55,7 +69,7 @@ The current update is compared with commit c3dd9f0. Positions below count cells 
 - [ ] Use the retained eight-cluster profiles in the report. Five would combine basic workspace users with regular meeting-room users, active zero-revenue guest users with low-use near-zero-revenue customers, and heavy multi-service users with event-and-meeting users. The five-group solution still leaves a 138-customer group.
 - [ ] Keep the final score tradeoff clear. Eight has silhouette 0.3526 and R² 0.5731 versus 0.3305 and 0.4321 for five. Five has fewer negative sampled scores, 2.45% versus 3.80%. Eight was retained for useful customer distinctions as well as its higher average silhouette and explained variation.
 
-## Latest notebook checks before committing
+## Current notebook checks for the report refresh
 
 - [x] Use green and black for two-category share comparisons, and the defined bright palette for clusters and membership plans.
 - [x] Keep customer/revenue bars vertical. Show membership-plan bars horizontally, with a percentage inside every nonzero tier portion and C0 at the top.
@@ -90,7 +104,7 @@ The reorganized core workflow reproduced these counts. Confirm them against the 
 
 - [ ] **Category colors after the styling update.** Refresh Section 22.4's revenue and plan figures, perspective size/share charts and the SOM method comparison. Cluster IDs use the shared bright palette. Two-category comparisons use green and black. Customer/member shares are green and recorded revenue shares are black. Perspective comparisons also use green and black. Plan colors come from PLAN_COLORS and the existing shared palette. The five SOM methods use distinct palette entries. Continuous heatmaps and SOM distance/count scales retain their numeric meaning.
 
-The active analysis image is in Chapters/preprocessing.tex, lines 48–50, labelled fig:preparation-distributions. The compiled PDF still reflects the previous report. Rebuild it after edits. Sources below give the zero-based code cell and expected one-based output position, including text and tables. Confirm positions after running. Filenames are proposed targets in Graphics/analysis/.
+The active analysis image is in Chapters/preprocessing.tex, lines 48–50, labelled fig:preparation-distributions. Refresh it from cell 23, output 2 (one-based) of the deliverable notebook. The existing report/Group17_Clustering_Report.pdf was checked with text extraction. It still shows the 15,448-member baseline, provisional results and seven S1–S7 business segments. Rebuild it after edits and review the refreshed figures and references. Sources below give the zero-based code cell and expected one-based output position, including text and tables. Confirm positions after running. Filenames are proposed targets in Graphics/analysis/.
 
 | Done | Source | Action and target | Chapter and caption cue |
 |---|---|---|---|
@@ -113,7 +127,7 @@ The active analysis image is in Chapters/preprocessing.tex, lines 48–50, label
 | [ ] | 87.1 | Add adjusted_residuals.png | Association analysis. Residuals and significance stars. |
 | [ ] | 91.1 | Add ward_final_count_scores.png | Integration. k=2–8 comparison and selected eight groups. |
 | [ ] | 91.2 | Add ward_combination_tree.png | Integration. Combination tree with customer counts. |
-| [ ] | 95.1 | Add ward8_projections.png | Final results. PCA, t-SNE and UMAP on the same sampled IDs. |
+| [ ] | 95.2 | Add ward8_projections.png | Final results. PCA, t-SNE and UMAP on the same sampled IDs. |
 | [ ] | 97.1 | Add ward8_silhouette.png | Final validation. Individual silhouette bands, complete −1 to 1 range. |
 | [ ] | 99.3 | Refresh/add notebook_profiles.png | Final profiles. Eight standardized rows and customer sizes. |
 | [ ] | 107.1 | Add ward8_revenue.png | Final profiles. Customer and recorded revenue shares. |
@@ -134,8 +148,8 @@ The active analysis image is in Chapters/preprocessing.tex, lines 48–50, label
 
 1. [ ] Restart the kernel, run every cell and save the notebook. Confirm the population, 7/3 perspective counts, all 21 populated combinations and the eight final counts. Check for errors and review the scores against the narrative.
 2. [ ] Check the two SOM runs use 25×25, 20,000 updates, sigma 3.0, learning rate 0.2 and seed 42. The U-matrix uses green/white/black around the trained median; hit maps use white/green counts.
-3. [ ] Check export_notebook_outputs.py and NotebookOutputs/manifest.json. The exporter still points to the old Group17_Clustering.ipynb path and uses hard-coded old cell/output selectors. Update those selectors and the active LaTeX input references together before running it. The saved manifest refers to earlier notebook bytes.
+3. [ ] Check export_notebook_outputs.py and NotebookOutputs/manifest.json. The exporter now opens Group17_Clustering_Code.ipynb, but its selectors and captions still describe the seven-business-segment version. For example, it expects an image at cell 70, while current cell 70 contains profile-name tables. Rebuild the selector map and regenerate the manifest and active LaTeX output inputs together. The saved manifest still names Group17_Clustering.ipynb and has a different hash.
 4. [x] Verify the submitted filename against the guidelines. They specify GroupXX_Clustering_Code.ipynb, and the final source is now Group17_Clustering_Code.ipynb. The previous file is saved as Group17_Clustering_Code_Backup.ipynb.
-5. [ ] Check export_figures.py and export_preprocessing_figures.py, which now read Group17_Clustering_Code.ipynb. Their cell selectors and CSV inputs still need review against the renamed notebook before exporting. Both manifests refer to earlier source bytes. This cleanup does not validate those exporters.
+5. [ ] Check export_figures.py and export_preprocessing_figures.py. Both point to Group17_Clustering_Code.ipynb, but they use old deliverable2 CSVs and section descriptions. The preparation export also reads the old imputation_validation.csv. Refresh these inputs and the associated manifests. preparation_manifest.json still records 15,448 eligible members and 3,351 members with imputed values instead of 15,393 and 3,336. This audit did not run either exporter.
 6. [ ] Add selected figures and captions to the active LaTeX chapters. Update manifests and report README after export. Build the report and check that fig:preparation-distributions resolves.
 7. [ ] Review the built PDF for old labels, population mismatches, placeholders, unresolved references, clipped text and unreadable charts.
