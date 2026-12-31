@@ -39,20 +39,35 @@
 \input{title}
 \pagenumbering{arabic}
 \hypersetup{pageanchor=true}
-\input{Chapters/Absctract}
+
+% Executive Summary:
+\input{Chapters/Executive_summary}
+
+% Introduction:
 \input{Chapters/Introduction}
+
+% Methodology:
 \input{Chapters/Theory}
 \input{Chapters/cleaning}
 \input{Chapters/preprocessing}
 \input{Chapters/methodology}
+
+% Results & Validation:
 \input{Chapters/Results}
+
+% Strategic Recommendations:
 \input{Chapters/Recommendations}
+
+% Conclusion:
 \input{Chapters/Limitations}
 \input{Chapters/Conclusion}
+
 \bibliographystyle{plainnat}
 \bibliography{references}
 \clearpage
 \renewcommand{\thepage}{A\arabic{page}}
 \setcounter{page}{1}
+
+% Annexes:
 \input{Chapters/appendix}
 \end{document}
