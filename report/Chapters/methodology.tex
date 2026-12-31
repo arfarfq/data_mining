@@ -1,9 +1,6 @@
 \subsection{Clustering and model selection}
 \label{sec:clustering-methodology}
-The eligible population was clustered in the Behaviour and Value perspective independently. Features excluded from the perspective were retained for later profiling. 
-
-\subsubsection{Candidate configurations}
-Three clustering methods were evaluated: K-means (random initialisation), K-means++ and Ward's hierarchical clustering. Each was compared with  $K=2,\ldots,8$. The K-means were each run 20 initialisations for each value of K. The lowest-SSE solution was saved.  Ward utilised Euclidean distances to create the hierarchy which was then cut for each $K$. 
+The eligible population was clustered in the Behaviour and Value perspective independently. Features excluded from the perspective were retained for later profiling. Three clustering methods were evaluated: K-means (random initialisation), K-means++ and Ward's hierarchical clustering. Each was compared with  $K=2,\ldots,8$. The K-means were each run 20 initialisations for each value of K. The lowest-SSE solution was saved.  Ward utilised Euclidean distances to create the hierarchy which was then cut for each $K$. 
 
 \subsubsection{Evaluation and visual diagnostics}
 The clustering methods were evaluated with $R^2$ depicting the proportion of variation explained by the clustering. SST measures the total variability and SSE within cluster variability. 
@@ -15,12 +12,6 @@ The clustering methods were evaluated with $R^2$ depicting the proportion of var
 \end{equation}
 Silhouette coefficients were calculated within a fixed sample of 2,000 members to conserve on computation. Silhouette coefficients from $-1$ to $1$ where larger values indicate better separation, near zero indicating overlap and negative values suggest a better fit to another cluster. Cluster selection depended on an evaluation of  SSE reductions, $R^2$ gains, mean silhouette, negative-silhouette frequency, cluster sizes and profile interpretability. Generally, increasing $K$ improved SSE and $R^2$; diminishing improvements were therefore prioritised using the elbow method Figure~\ref{fig:elbow}. 
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{Graphics/notebook_outputs/cell_26_0.png}
-\caption{SSE, explained variance and silhouette across candidate cluster counts}
-\label{fig:elbow}
-\end{figure}
 
 \subsubsection{Cluster Method Selection}
 For the Behaviour perspective K-means++ with $K=7$ was selected as it balanced compactness and separation (Table~\ref{tab:behaviour-full-comparison}). It achieved the highest silhouette score of (0.5070); and this selection explains 80.02\% of the variance. Adding an eighth cluster saw an 8.66\% reduction in SSE and a lower silhouette 0.4410. The smallest cluster contained 3.40\% customers, and the largest 39.87\%.
