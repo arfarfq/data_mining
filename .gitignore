@@ -11,3 +11,5 @@ wheels/
 .uv-cache/
 .uv-python/
 repomix-output.xml
+notebooks/Group17_Clustering.ipynb
+*.csv

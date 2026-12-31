@@ -1,0 +1,4 @@
+Solution,Members,Mean_silhouette,Negative_pct
+Original: 7 business segments,15448,0.24032115715075592,18.80502330398757
+Full-feature K-means: 6 clusters,15193,0.4414843825617525,1.5336010004607386
+Ward combination merge: 6 groups,15193,0.44317232137981327,3.738563812281972
