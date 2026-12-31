@@ -2,7 +2,7 @@
 
 ## Final solution and evidence
 
-Use [Group17_Clustering.ipynb](../notebooks/Group17_Clustering.ipynb) as the current source. K-means++ supplies seven Behaviour and three Value groups. Ward groups the populated combination averages into eight final segments. Behaviour and Value SOM maps remain supporting comparisons.
+Use [Group17_Clustering_Code.ipynb](../notebooks/Group17_Clustering_Code.ipynb) as the current source. The previous code notebook is saved as Group17_Clustering_Code_Backup.ipynb. K-means++ supplies seven Behaviour and three Value groups. Ward groups the populated combination averages into eight final segments. Behaviour and Value SOM maps remain supporting comparisons.
 
 The current update is compared with commit c3dd9f0. Positions below count cells from zero, including Markdown. The notebook now has saved outputs for every nonempty code cell, in execution order, with no saved errors. Syntax and notebook-format checks passed. Refresh the report exports from these results after checking the cell mappings.
 
@@ -134,8 +134,8 @@ The active analysis image is in Chapters/preprocessing.tex, lines 48–50, label
 
 1. [ ] Restart the kernel, run every cell and save the notebook. Confirm the population, 7/3 perspective counts, all 21 populated combinations and the eight final counts. Check for errors and review the scores against the narrative.
 2. [ ] Check the two SOM runs use 25×25, 20,000 updates, sigma 3.0, learning rate 0.2 and seed 42. The U-matrix uses green/white/black around the trained median; hit maps use white/green counts.
-3. [ ] Check export_notebook_outputs.py and NotebookOutputs/manifest.json. This exporter reads the correct notebook filename but uses hard-coded old cell/output selectors. Update those selectors and the active LaTeX input references together before running it. The saved manifest refers to earlier notebook bytes.
-4. [ ] Verify the submitted filename against the guidelines. They specify GroupXX_Clustering_Code.ipynb, so package the final source as Group17_Clustering_Code.ipynb deliberately. The existing file with that name is an older pipeline.
-5. [ ] Check export_figures.py and export_preprocessing_figures.py, which currently read that older filename and old CSV outputs. Both manifests also refer to the older source. Confirm the input, cell selectors and filenames before exporting. This cleanup does not validate those exporters.
+3. [ ] Check export_notebook_outputs.py and NotebookOutputs/manifest.json. The exporter still points to the old Group17_Clustering.ipynb path and uses hard-coded old cell/output selectors. Update those selectors and the active LaTeX input references together before running it. The saved manifest refers to earlier notebook bytes.
+4. [x] Verify the submitted filename against the guidelines. They specify GroupXX_Clustering_Code.ipynb, and the final source is now Group17_Clustering_Code.ipynb. The previous file is saved as Group17_Clustering_Code_Backup.ipynb.
+5. [ ] Check export_figures.py and export_preprocessing_figures.py, which now read Group17_Clustering_Code.ipynb. Their cell selectors and CSV inputs still need review against the renamed notebook before exporting. Both manifests refer to earlier source bytes. This cleanup does not validate those exporters.
 6. [ ] Add selected figures and captions to the active LaTeX chapters. Update manifests and report README after export. Build the report and check that fig:preparation-distributions resolves.
 7. [ ] Review the built PDF for old labels, population mismatches, placeholders, unresolved references, clipped text and unreadable charts.

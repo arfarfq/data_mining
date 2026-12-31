@@ -1,0 +1,10 @@
+Guys, I checked the seven groups after we combined Behaviour and Value. The average silhouette score is 0.240. Two groups have negative averages, so many people in those groups fit another group better.
+
+The picture compares this with six full-feature K-means groups, which score 0.441, and six groups merged with Ward, which score 0.443. Higher scores mean clearer groups. The data preparation differs between the original notebook and these tests, so this is not a perfect comparison. We still need to check how stable the Ward result is.
+
+What do you think we should use for the final notebook?
+1. Keep the seven Behaviour groups and three Value groups separate, and give each customer both labels.
+2. Use the six full-feature K-means groups, and use the two views to help describe them.
+3. Keep the current seven business groups and explain the overlap.
+
+I think we should choose together before finishing the notebook.

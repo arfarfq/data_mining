@@ -1,4 +1,4 @@
-"""Insert saved Group17_Clustering notebook results into the report.
+"""Insert saved Group17_Clustering_Code notebook results into the report.
 
 No cells are executed. PNGs are copied byte for byte; tables retain saved strings.
 Run from any directory with Python 3. No third-party dependencies are required.
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'report'
-NOTEBOOK = ROOT / 'notebooks/Group17_Clustering.ipynb'
+NOTEBOOK = ROOT / 'notebooks/Group17_Clustering_Code.ipynb'
 DEST = REPORT / 'NotebookOutputs'
 FIGURES = REPORT / 'Graphics' / 'notebook_outputs'
 DEST.mkdir(exist_ok=True)
