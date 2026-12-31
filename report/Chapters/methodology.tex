@@ -46,21 +46,7 @@ Value & K-means++
 
 K-means++ saw the best results for all metrics in the Behaviour perspective. It performed marginally better than random initialisation but the gains were welcomed. Despite identical scores in the Value perspective, K-means++ was selected for consistency with the Behaviour perspective.
 
-As a sanity check, silhouette bands were examined for Behaviour $K \in \{5,6,7,8\}$) and Value $K \in \{2,3,4,5\}$. Horizontal stretch indicates observations coefficients while band thickness shows cluster size.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{Graphics/silhouette.png}
-\caption{Behaviour: silhouette bands for the saved candidate solutions}
-\label{fig:nb-28-0}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{Graphics/silhouette_2.png}
-\caption{Value: silhouette bands for the saved candidate solutions}
-\label{fig:nb-28-1}
-\end{figure}
+As a sanity check, silhouette bands were examined for Behaviour $K \in \{5,6,7,8\}$) and Value $K \in \{2,3,4,5\}$. Horizontal stretch indicates observations coefficients while band thickness shows cluster size. The resulting plots, Figure~\ref{fig:nb-28-0} and Figure~\ref{fig:nb-28-1} corroborated our decision of 7 and 3 clusters using K-means++.
 
 \subsection{Stability assessment}
 \label{sec:stability-methodology}
