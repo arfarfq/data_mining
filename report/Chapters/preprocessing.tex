@@ -2,24 +2,9 @@
 \label{sec:preprocessing}
 
 \subsubsection{Clustering inputs}
-The clustering inputs have been divided into two perspective, Behaviour and Value. The Behaviour perspective groups members by attendance and their use of meeting-room hours, event-space hours and the number of guest passes issued. The Value perspective groups members by cumulative revenue and renewal history. Each perspective used the same 15,448 eligible members, allowing for each assignment to be compared across perspectives. Demographics, plan details and the derived profiling variables provided context to interpret the resulting groups. A member's cumulative revenue is dependent on more than their spending intensity, and may be reliant on factors such as account size and how long a member has held their membership.  It is worth noting that available dates describe only the first membership period, and therefor cannot be used to reliably establish total membership duration.
+Two perspectives were created, Behaviour and Value. Behaviour groups members by attendance and their use of meeting-room hours, event-space hours and issued guest passes. Value groups members by cumulative revenue and renewal history. Each perspective used the same 15,448 eligible members, allowing for assignments to be compared across perspectives. Demographics, plan details and the derived profiling variables provided context to interpret the resulting groups. It is worth noting that available dates describe only the first membership period.
 
-Table~\ref{tab:preparation-inputs} gives the observed median for each input.  A median imputation was used, that is, a missing entry was filled with the median for that variable among eligible members. Altogether, 3,351 members (21.7\%) required at least one estimate. For all three service quantities the median was zero. Imputation therefore placed members with missing quantities at the same value as members with recorded zero use. Missingness flags preserved the distinction between imputed medians and true medians for profiling and review.
-
-\begin{table}[htbp]
-\centering\smalltable
-\caption{Baseline clustering inputs and medians calculated from observed values among eligible members. Average weekly visits had complete coverage.}
-\label{tab:preparation-inputs}
-\begin{tabularx}{\linewidth}{@{}lYr@{}}
-\toprule Perspective & Input & Observed median \\ \midrule
-Behaviour & Average weekly visits & 1.42 \\
-          & Meeting-room hours & 0 \\
-          & Event-space hours & 0 \\
-          & Guest passes issued & 0 \\ \addlinespace
-Value     & Lifetime revenue (EUR) & 859.22 \\
-          & Renewal count & 0 \\ \bottomrule
-\end{tabularx}
-\end{table}
+Table~\ref{tab:preparation-inputs} gives the observed median for each input.  Median imputation was used. Altogether, 3,351 members (21.7\%) required at least one estimate. For all three service quantities and renewal count the median was zero. Average weekly visits had a median of 1.42 and lifetime revenue's median was 859.22. Imputation therefore placed members with missing quantities at the same value as members with recorded zero use. Missingness flags preserved the distinction between imputed medians and true medians.
 
 In total, seven members lacked both of the Value inputs. That is, their median imputation gave the same resulting Value profile, with EUR~859.22 in revenue and zero renewals. Their Value profile depended entirely on median imputation. On the other hand, average weekly visits was observed for every eligible member. Behaviour assignment, therefore, always had one recorded input at a minimum.
 
