@@ -1,116 +1,141 @@
 # Group 17 notebook to report checklist
 
-## Report edits after the service flag change
+## Final solution and evidence
 
-- [ ] **[Cleaning](Chapters/cleaning.tex), lines 28, 35 and 68, and [appendix](Chapters/appendix.tex), lines 95–112.** Split the 255 flagged members into the two cases below. Explain that the old rule flagged both cases for review. The new rule also excludes members who have recorded usage for a service marked “no”. Keep the audit based on the original quantities, before masking and imputation.
-- [ ] **[Preprocessing](Chapters/preprocessing.tex), lines 5, 7 and 72.** Change both model populations to 15,393. Check that cell 17 reports 3,336 members (21.7%) with at least one imputed input, replacing 3,351. Recalculate the missing-input table in cleaning and the medians in preprocessing.
-- [ ] **[Executive summary](Chapters/Absctract.tex), line 3, and [Results](Chapters/Results.tex), lines 1–11.** Wait for the new segment table in cell 72 before quoting member or revenue shares. The PDF still uses 15,448 members and three groups. See §2 below for the older gaps.
+Use [Group17_Clustering.ipynb](../notebooks/Group17_Clustering.ipynb) as the current source. K-means++ supplies seven Behaviour and three Value groups. Ward groups the populated combination averages into eight final segments. Behaviour and Value SOM maps remain supporting comparisons.
 
-### How to check the counts
+The current update is compared with commit c3dd9f0. Positions below count cells from zero, including Markdown. The notebook now has saved outputs for every nonempty code cell, in execution order, with no saved errors. Syntax and notebook-format checks passed. Refresh the report exports from these results after checking the cell mappings.
 
-**Use 15,393 members for both perspectives.** The counts below come from the current input file. The previous run used 15,448. The decision follows the group's data quality policy. A service flag of “no” conflicts with a positive or negative recorded quantity. We can't tell which field is correct, so we exclude the member once and keep the original record and reason in the audit.
+- [x] Keep the agreed preparation rule. Only the service-flag row changed in the Section 1 decision table.
+- [x] Keep source values and exclusion reasons in the audit. Exclude members whose flag says no while the recorded quantity is positive or negative. Keep yes with zero use for review.
+- [x] Keep median imputation, the same six model inputs, five log transforms and StandardScaler. Both perspectives use the same eligible IDs.
+- [ ] Verify preparation counts and final model results after the fresh run.
+- [ ] Confirm the eight counts and score table. The reorganized core workflow has reproduced the reviewed counts and metrics separately.
 
-| Stage | Members or rows | Where to check |
-|---|---:|---|
-| Source rows | 15,465 | Section 2 |
-| Exact duplicate rows removed | 15 | Section 2 |
-| Distinct members before exclusions | 15,450 | Sections 2 and 4 |
-| More than three missing inputs | 2 | Section 6 |
-| False service flag and nonzero quantity | 55 | Sections 4 and 6 |
-| Members failing both rules | 0 | Section 6 |
-| Total distinct exclusions | 57 | Section 8 |
-| Eligible members | 15,393 | Both perspectives and final profiles |
+| Preparation stage | Expected reviewed count |
+|---|---:|
+| Source rows | 15,465 |
+| Exact duplicates removed | 15 |
+| Distinct members assessed | 15,450 |
+| Sparse records excluded | 2 |
+| False service flag with nonzero use | 55 |
+| Members failing both rules | 0 |
+| Eligible members | 15,393 |
+| Members with at least one imputed model input | 3,336 |
+| Retained yes flags with zero usage | 200 members |
 
-- [ ] **Check the service counts in cells 9 and 13.** All 55 exclusions have positive meeting-room hours and a false flag. No false flags accompany negative use in this file. Keep the 200 true flags with zero usage for review (7 meeting rooms, 71 event space, 124 guest passes, with overlap). Check each member once across all services. Use 15,450 for audits before eligibility and 15,393 for model tables. Report the two sparse cases separately.
-- [ ] **Missingness and preprocessing.** Refresh the input coverage, medians, masked imputation results and capping tables after the run. The eligibility check found 3,336 members with at least one fill. Use the medians and missingness among the retained customers only. Keep the existing five logged inputs and StandardScaler.
-- [ ] **Results and validation.** Refresh the model scores, cluster sizes, stability, combination counts, association tests, residuals and seven profiles. Verify the profile names after K-means renumbers clusters. Sum all seven counts to 15,393 and check that S1 and S4 still capture service users. Explain the exclusion as a data quality decision. The new rule checks for inconsistent records regardless of its effect on silhouette.
-- [ ] **Figures and recommendations.** Refresh the 16 figures in the inventory below after a fresh run. Check the segment map and profile labels before export. Update the executive summary, recorded revenue shares, recommendations, limitations and conclusion using the same eligible members.
+## Report corrections by active chapter
 
-**Historical reference.** The results, recommendations and segment table below describe the previous run with 15,448 members. Use them to locate old claims. Replace the numbers with the complete rerun before submitting the report.
+- [ ] **[Executive summary](Chapters/Executive_summary.tex).** The latest file contains only its section heading. Write the final summary using the eight Ward profiles and refreshed recorded-revenue shares. Use 15,393 eligible members. Choose the headline after checking refreshed revenue shares.
+- [ ] **[Introduction](Chapters/Introduction.tex) and [cleaning](Chapters/cleaning.tex), especially lines 28, 35 and 68.** Replace the statement that all service conflicts were retained. All 55 current exclusions have positive meeting-room hours and a false flag. No false flags accompany negative use in this input file. Keep the 200 true flags with zero use. Use 15,450 for pre-eligibility audits and 15,393 for modelling.
+- [ ] **[Preprocessing](Chapters/preprocessing.tex), lines 5–42 and 72.** Refresh medians, coverage and masked Median/KNN errors. Keep four Behaviour and two Value inputs. The baseline uses feature medians and log(1+x) for weekly visits, meeting hours, event hours, guest passes and lifetime revenue, followed by StandardScaler. Renewals remain unlogged for modelling.
+- [ ] **Preprocessing, lines 46–72, and [appendix](Chapters/appendix.tex).** Explain the observed log(1+x) histograms, where renewals are logged only for display. The axes show transformed values. The capping alternative uses original-unit 99th percentiles and is separate from the log baseline. Spearman uses observed pairs.
+- [ ] **[Methodology](Chapters/methodology.tex), lines 20, 26–58, 62–70 and 84.** Refresh the old model scores, cluster shares and business-rule merge explanation. The curves use Graphics/notebook_outputs/cell_26_0.png and the bands use Graphics/silhouette.png and silhouette_2.png. Current sources are cells 30 and 32. Describe Behaviour candidates 2,5,6,7 and Value candidates 3,5,6,8. Explain Ward integration and the selected eight groups.
+- [ ] **Theory material in [methodology](Chapters/methodology.tex).** Theory.tex is not an active input in the latest main.tex. Explain perspective K-means, supporting SOM and Ward integration in the active methodology. Ward uses Euclidean distances between combination averages, giving each populated combination equal weight. Each customer receives their combination's final label. The final Ward step cannot split a combination. Resolve the Ward placeholder and unfinished citation.
+- [ ] **[Results](Chapters/Results.tex), model selection.** Keep essential k=2–8 perspective comparisons, the SOM comparison at matching counts and selected K-means 7/3 profiles. K-means is retained as the reviewed input to Ward. Avoid claiming it outperformed every SOM option.
+- [ ] **Results, embedded notebook outputs.** Rebuild the remaining NotebookOutputs/cell_70, cell_76, cell_81 and cell_84 inputs in Results.tex. These names refer to earlier notebook positions and old seven-segment results. Update the source mappings and captions for the eight-group workflow. Replace the old 15,448-member provisional-results notice and outdated manually written model-comparison values.
+- [ ] **Results, integration.** Show the 7 × 3 combination table, Ward tree and final-count comparison. Two groups have the best silhouette (0.4749) but put 91.8% of customers in one group. Eight has the highest silhouette among k=3–8 (0.3526), explains 57.31% of variation and offers more detailed profiles. This is a practical selection among tested solutions. SSE is 39,430.4557 on the combined prepared space.
+- [ ] **Results, validation.** Keep perspective stability separate from final-merge quality. Reviewed perspective ARI means are 0.9964 for Behaviour and 0.9996 for Value. Final Ward stability was not tested. Final silhouette uses up to 2,000 common sampled IDs. C3 has only eight sampled customers, so its negative-score estimate needs care.
+- [ ] **Results, perspective association.** Refresh chi-square, Cramér's V and adjusted residuals from Section 19. These describe the two perspective labels, not final Ward quality.
+- [ ] **Results, final profiles.** Use original-unit means, medians, ranges, positive-use ranges and observed coverage. Include known plan shares, external fields, team-account flags and recorded revenue shares. The figures and summaries describe eight Ward groups C0–C7.
+- [ ] **[Recommendations](Chapters/Recommendations.tex) and Appendix E.** Replace S1–S7 actions, the old approximately 68% revenue priority and the segment-recommendations table with proposals grounded in the eight Ward profiles. C3 and C5 have zero recorded revenue despite active service use. Review billing and linked accounts before commercial targeting. The data do not establish profitability or the revenue effect of an offer.
+- [ ] **[Limitations](Chapters/Limitations.tex) and [conclusion](Chapters/Conclusion.tex).** Include the broad 62.3% group, small groups, overlap, sampled-score uncertainty, missing revenue, equal weighting of combination averages and untested final stability.
+- [ ] **Appendix.** Refresh cleaning decisions, missingness, coverage and final tables. Replace superseded business rules and S1+S4 experiments.
 
-**First fix the three-group summary.** The current notebook combines seven Behaviour clusters and three Value clusters into seven business segments. The summary and recommendations still use three older groups. Reusing the old counts would change who the report says should receive each offer.
+## Final decision after comparing four and eight groups
 
-Source: [Group17_Clustering.ipynb](../notebooks/Group17_Clustering.ipynb), compared with commit `26081e8` on main. Cell numbers count from zero, including Markdown. Use the section names if positions move.
+- [x] Keep eight Ward groups after reviewing the four-versus-eight comparison. Remove the experimental Section 24 and explain the decision in Section 20.1.
+- [ ] **Results, model selection.** Acknowledge the SSE elbow around four. Eight has silhouette 0.3526 versus 0.3288 and R² 57.31% versus 41.84%. Four has fewer negative sampled scores (2.9% versus 3.8%). Describe the tradeoff rather than claiming every measure favors eight.
+- [ ] **Results and recommendations.** Explain which differences eight preserves. Four combine basic workspace users with 1,643 regular meeting-room users, hiding meeting usage behind a zero combined median. Four also combine active zero-revenue guest-and-meeting users with low-use near-zero-revenue customers, and merge different event-service patterns. Use the retained eight-group profiles to support these statements.
+- [ ] **Figures and limitations.** Keep the Section 20.1 selection curves and final eight-group figures. Leave experimental comparison figures out of the report. Retain the large-group, small-group, revenue-recording and untested-stability limitations.
 
-## 1. What changed in this round
+## Decision after the five-versus-eight check
 
-### Eligibility and segment assignments
+- [x] Keep eight clusters and remove the five-versus-eight experimental section, including its shared-coordinate projections.
+- [ ] Use the retained eight-cluster profiles in the report. Five would combine basic workspace users with regular meeting-room users, active zero-revenue guest users with low-use near-zero-revenue customers, and heavy multi-service users with event-and-meeting users. The five-group solution still leaves a 138-customer group.
+- [ ] Keep the final score tradeoff clear. Eight has silhouette 0.3526 and R² 0.5731 versus 0.3305 and 0.4321 for five. Five has fewer negative sampled scores, 2.45% versus 3.80%. Eight was retained for useful customer distinctions as well as its higher average silhouette and explained variation.
 
-- [x] **§1, cell 1.** Only the service-flag row changed in the decision table. Read the sparse profile row alongside §6, which gives both exclusion rules.
-- [x] **§§4, 6 and 8, cells 9, 13 and 17.** Cell 9 checks each original service quantity. Cell 13 combines both reasons for exclusion before calculating the medians. Cell 17 checks the retained IDs and the audit. The six inputs, median fill, five log transforms and StandardScaler still apply.
-- [ ] **§14, cell 42 and §15, cell 68.** Check the profile mapping before interpreting the rule table. Cell 42 matches service groups by median meeting hours, event hours and guest passes. Weekly visits distinguish the two workspace groups. Median revenue identifies the zero group and renewals distinguish the other two Value groups. If these checks fail, inspect the profiles before naming segments. Cell 68 checks that each eligible ID receives exactly one segment.
-- [ ] **Saved outputs.** Restart and run all cells. The saved execution counts jump from 12 to 43 and 46, then back to 15. Cell 13 still shows 255 conflicts retained. Cell 17 still shows 15,448 eligible members. Relative to `26081e8`, saved outputs changed in cells 2, 9, 21, 24, 30 and 35. All 16 chart images match that commit. There are no saved errors. Cell 85 is empty. The scaler comparison has no saved result here, so check the evidence before claiming either scaler worked better.
+## Latest notebook checks before committing
 
-### Chart styling from commit `26081e8`
+- [x] Use green and black for two-category share comparisons, and the defined bright palette for clusters and membership plans.
+- [x] Keep customer/revenue bars vertical. Show membership-plan bars horizontally, with a percentage inside every nonzero tier portion and C0 at the top.
+- [x] Apply gray dashed 25%-opacity guides at value-axis ticks behind bar charts and Section 13.2 boxplots.
+- [x] Put imports in the first code cell and functions in commented setup cells. Remove unused imports, constants, helper and write-only caches.
+- [x] Fix the statistical distribution/color-scale name collision with normal_distribution. Restore the preprocessing helper's LOG_COLUMNS reference. Verify supported preprocessing configurations.
+- [x] Match the numerical Markdown to saved results, including the chi-square value of 860.76, perspective profiles and final Ward scores.
+- [x] Keep Sections 17.4 and 17.5 profiles in tables with their existing wording.
+- [ ] Refresh report figures and embedded output files using the corrected export mappings.
 
-- [ ] **Refresh the figures after a clean run.** The notebook uses Arial with DejaVu Sans as backup, bold titles, white backgrounds, green, black and yellow, and a fixed color for each of S1–S7. Keep segment IDs visible in print. Green and yellow compare members and revenue on the share charts. The plan chart colors describe plans. Segment row labels carry the segment colors. Signed heatmaps use black through white to green, with white at zero. Counts and percentages use white to green.
-- [ ] **Check the model curves and Ward trees** (cell 26, §11). The model lines use the new colors and distinct markers. The saved source has no extra line transparency. Both exact Ward trees use black branches and show the last 20 branches. Those 20 branches are a display setting. The final assignments come from K-means++.
-- [ ] **Refresh the silhouette bands** (cell 28, §11.1). The solid black line marks zero, dashed black marks the sample mean, dashed red marks the class reference of 0.7, and faint vertical guides help read the score. The class reference is a visual aid. It played no role in fitting the clusters.
-- [ ] **Correct the caption before exporting.** Cell 27 still says 3–6 for both panels. Cells 28 and 30 use Behaviour **2, 5, 6, 7** and Value **3, 5, 6, 8**. Those are the candidates shown. The full search still covers 2–8. Both saved band plots already show the red reference line. Check both legends after the next run.
-- [ ] **Check the left edge of the silhouette plots.** Cell 28 starts the axis at −0.25. Check the lowest sampled score for each panel before export. Extend the axis if any scores fall below that value so readers can see the full negative bars. The counts in parentheses cover all members, while the bars show the sample.
+## Reviewed final group counts
 
-## 2. Report corrections by chapter
+The reorganized core workflow reproduced these counts. Confirm them against the fresh saved run. Cluster numbers identify this fit and the names describe the reviewed profiles.
 
-These gaps predate the service exclusion. The scores and shares below are from the old run. Use the new results for the report. The current report PDF shows the old executive summary and a single numbered analysis figure. Most results sections still contain headings.
+| Group | Profile | Customers | Share |
+|---|---|---:|---:|
+| C0 | Basic Workspace Users | 9,592 | 62.31% |
+| C1 | Low-Use Members with Near-Zero Recorded Revenue | 1,550 | 10.07% |
+| C2 | Guest and Meeting Users | 1,225 | 7.96% |
+| C3 | Guest and Meeting Users with Zero Recorded Revenue | 122 | 0.79% |
+| C4 | Heavy Multi-Service Users | 461 | 3.00% |
+| C5 | Event and Meeting Users with Zero Recorded Revenue | 138 | 0.90% |
+| C6 | Regular Meeting-Room Users | 1,643 | 10.67% |
+| C7 | Event and Meeting Users | 662 | 4.30% |
+| Total | | 15,393 | 100% before rounding |
 
-- [ ] **[Executive summary](Chapters/Absctract.tex), lines 3–11.** Replace the old 1,821 / 10,693 / 2,934 split and 59.3% revenue headline. Before the exclusion, S1 contained 1,753 members (11.35%) and accounted for 45.76% of recorded revenue. The old 1,821-member group corresponds in size to S7. Its median revenue is zero, while 1,742 members have an observed zero. Remove the claim about three resamples and the claim that alternate scaling or capping changed final assignments unless supported by a separate rerun. Review the draft marker and brackets with the group before submission.
-- [ ] **[Introduction](Chapters/Introduction.tex) and [cleaning](Chapters/cleaning.tex), especially lines 26–28, 35 and 68.** Use the new eligibility counts above. Check the audit and missing-input tables against Sections 4, 6 and 8. Keep confirmed zero quantities. Check the capping reference against the transformation section.
-- [ ] **[Preprocessing](Chapters/preprocessing.tex), lines 5–24 and 27–42.** Keep four Behaviour inputs (weekly visits, meeting hours, event hours and guest passes) and two Value inputs (lifetime revenue and renewals). The baseline fills missing values with feature medians. Recalculate the number of members with missing Value inputs and the masked median versus KNN error table using the new population. Update the comments on errors after checking the new values.
-- [ ] **Preprocessing, lines 46–72 and [appendix](Chapters/appendix.tex), extreme positives.** Cell 15 uses log(1+x) on all four Behaviour features and revenue. Renewals stay in their original units before standardisation. StandardScaler uses each feature's mean and standard deviation. The alternative caps the same five features in their original units at their individual 99th percentiles before scaling. Log and cap are separate treatments. Only the log baseline feeds the fitted perspective models. The diagnostic Spearman heatmap uses observed pairs and rank correlations. The approach already used Spearman before the color edits.
-- [ ] **[Theory](Chapters/Theory.tex), lines 3–55 and 117–121.** Explain Ward, random K-means and K-means++ initialization. In §10 the code fits each perspective separately for k = 2–8. Exact Euclidean Ward uses a tree for each perspective. Both K-means variants use 20 starts and seed 42. Add a plain definition of silhouette, SSE, explained variation and stability. Resolve the Ward figure placeholder and incomplete citation. The methodology input is commented out in main.tex, so place the actual procedure in an active chapter.
-- [ ] **[Results](Chapters/Results.tex), lines 1–3.** Add a model selection table from cells 24, 30, 32 and 37. The same 2,000 sampled members supply the silhouette scores. SSE and explained variation use all eligible members. Behaviour K-means++ at seven gives silhouette 0.5070 and R² 0.8002. Value at three gives 0.5655 and 0.7027. Explain that Behaviour at two scores 0.5370 but captures much less variation. Value at eight scores 0.5736 but adds complexity. Explain the selected counts using profiles and sizes too.
-- [ ] **Results, integration heading, line 5.** Check the counts for all 21 possible combinations in the 7 × 3 table (cell 62). Cell 68 groups the five service patterns together, keeps regular and occasional workspace use separate, and applies these three categories to two financial groups. All near-zero Value members go to S7. This gives 3 × 2 + 1 = 7. Ward contributes to model comparison only. Check the IDs after cell 42 matches the profiles. Verify that the row and column totals in cell 62 agree with the two sets of cluster sizes.
-- [ ] **Results, final customer profiles, line 7.** Use cells 72, 76, 82 and 84 for segment size, observed financial coverage, usage, standardized means, external fields and plan mix. The revenue denominator is total recorded lifetime revenue among eligible members. Use raw observed units for customer descriptions. The plan chart excludes missing and unknown plans.
-- [ ] **Results, validation, lines 9–11.** Cells 35–39 use 20 samples of 80% without replacement, refitting preprocessing and the selected K-means++ models. Mean adjusted Rand index (agreement with the full fit) is 0.9955 for Behaviour and 0.9995 for Value. These measure the separate models. The notebook ends in §16.5 and has no saved silhouette plot for the seven combined labels in this copy. Report final separation only with a matched, reproducible calculation. Cells 78–81 give chi-square 863.7333, 12 degrees of freedom, Cramér's V 0.1672 and Bonferroni-adjusted residuals across 21 cells. The association is weak despite the small p-value. This test measures the relationship between the two perspectives.
-- [ ] **[Recommendations](Chapters/Recommendations.tex), lines 3–9.** Replace the three old segment headings or explicitly map any shared actions to S1–S7. Use the profiles to explain why an action fits each group. Check billing for near-zero records before targeting. Separate pilot ideas from observed outcomes.
-- [ ] **[Limitations](Chapters/Limitations.tex) and [conclusion](Chapters/Conclusion.tex).** Cover overlap from grouping different services, missing revenue, sensitivity to the rule mapping and the limits of perspective stability. Use seven labels and the same eligible population throughout. Check the final PDF for visible placeholders and unresolved references.
+## Figure checklist after the clean run
 
-### Previous seven-segment table (15,448 members)
+- [ ] Refresh bar charts after adding shared gray, dashed, 25%-opacity value-axis gridlines behind the bars. Vertical charts use y-axis guides; the horizontal plan chart uses x-axis guides. The Section 13.2 boxplots follow the same grid style.
 
-Use §15.6, cell 72. Revenue is the share of recorded lifetime revenue. Rounded percentages can differ from 100% by a few hundredths.
+- [ ] Keep the Section 22.4 customer/revenue chart vertical. Refresh the membership-plan figure after its horizontal layout change. The plan chart labels each tier's percentage within its cluster among known plans, with C0 at the top. Customer and revenue shares remain green and black.
 
-| ID | Segment | Members | Member share | Revenue share |
-|---|---|---:|---:|---:|
-| S1 | High-Value Service Users | 1,753 | 11.35% | 45.76% |
-| S2 | High-Value Regular Users | 1,104 | 7.15% | 8.10% |
-| S3 | High-Value Occasional Users | 978 | 6.33% | 10.72% |
-| S4 | Service Users with Limited Renewals | 2,255 | 14.60% | 22.21% |
-| S5 | Regular Workspace Users | 3,246 | 21.01% | 6.84% |
-| S6 | Occasional Workspace Users | 4,291 | 27.78% | 6.36% |
-| S7 | Near-Zero Recorded Value | 1,821 | 11.79% | 0.00% |
+- [ ] **Category colors after the styling update.** Refresh Section 22.4's revenue and plan figures, perspective size/share charts and the SOM method comparison. Cluster IDs use the shared bright palette. Two-category comparisons use green and black. Customer/member shares are green and recorded revenue shares are black. Perspective comparisons also use green and black. Plan colors come from PLAN_COLORS and the existing shared palette. The five SOM methods use distinct palette entries. Continuous heatmaps and SOM distance/count scales retain their numeric meaning.
 
-## 3. Figure checklist
+The active analysis image is in Chapters/preprocessing.tex, lines 48–50, labelled fig:preparation-distributions. The compiled PDF still reflects the previous report. Rebuild it after edits. Sources below give the zero-based code cell and expected one-based output position, including text and tables. Confirm positions after running. Filenames are proposed targets in Graphics/analysis/.
 
-The compiled PDF and `Chapters/preprocessing.tex:48–50` agree on Figure 1, labelled `fig:preparation-distributions`. The current plot applies log(1+x) to observed values on a linear axis. Make that clear in the caption. All 16 saved notebook PNGs differ in file bytes from the existing report PNGs. Check the rendered content when refreshing. The names below are proposed targets in `Graphics/analysis/` except for the first row, which uses the existing reference. Each source gives the zero-based cell and the one-based output position, including tables and text. Check positions after rerunning.
-
-| Done | Source | Action and target | Destination and caption details |
+| Done | Source | Action and target | Chapter and caption cue |
 |---|---|---|---|
-| [ ] | 19.2 | Refresh `clustering_input_distributions.png` | Preprocessing, existing Figure 1. Six observed inputs after applying log(1+x). Renewals are logged here for display only. Keep the existing label. |
-| [ ] | 19.3 | Add `spearman_inputs.png` | Preprocessing or appendix. Spearman correlations on available pairs before imputation. |
-| [ ] | 26.1 | Refresh `notebook_model_curves.png` and add | Results, model selection. Show SSE, R² and sampled silhouette by method and perspective for k = 2–8. |
-| [ ] | 26.2 | Refresh `notebook_full_ward_trees.png` and add | Theory or appendix. Two black Ward trees, last 20 branches. Explain the heights. These trees do not assign the selected K-means labels. |
-| [ ] | 28.1 | Add `silhouette_behaviour.png` | Results or appendix. Behaviour K-means++ at 2, 5, 6, 7. Use the new legend. |
-| [ ] | 28.2 | Add `silhouette_value.png` | Same location. Value K-means++ at 3, 5, 6, 8. Bands show sampled members, counts in parentheses refer to all fitted members. |
-| [ ] | 39.1 | Add `perspective_stability.png` | Validation. Twenty ARI scores per perspective. |
-| [ ] | 45.1 | Add `perspective_sizes.png` | Results or appendix. Seven Behaviour sizes and three Value sizes, counts and percentages. |
-| [ ] | 50.1 | Add `perspective_profiles.png` | Results. Mean standardized features for each perspective, with zero at the overall mean. |
-| [ ] | 57.1 | Optional `perspective_revenue.png` | Appendix. Member and recorded revenue shares within each perspective. |
-| [ ] | 63.1 | Refresh `notebook_cross_counts.png` and add | Integration. Counts and percentages within each Behaviour row. |
-| [ ] | 70.1 | Add `segment_rules.png` | Integration. Show how each of the 21 cells maps to S1–S7. Prioritize this if space is tight. |
-| [ ] | 74.1 | Add `segment_revenue.png` | Final customer profiles. Compare member share and revenue share for S1–S7. |
-| [ ] | 76.1 | Refresh `notebook_profiles.png` and add | Final customer profiles. Seven rows and six features. Keep the divider between the two perspectives. |
-| [ ] | 81.1 | Add `adjusted_residuals.png` | Validation or appendix. Stars mark combinations above the adjusted absolute cutoff of 3.038. |
-| [ ] | 84.3 | Add `segment_plans.png` | Customer profiles or appendix. Percentage among known plans within each segment. |
+| [ ] | 23.2 | Refresh clustering_input_distributions.png | Preprocessing. Six observed log(1+x) histograms. Keep the active figure label. |
+| [ ] | 23.3 | Add spearman_inputs.png | Preprocessing or appendix. Rank correlations on observed pairs. |
+| [ ] | 30.1 | Refresh/add notebook_model_curves.png | Results. SSE, R² and silhouette for both perspectives. |
+| [ ] | 30.2 | Refresh/add notebook_full_ward_trees.png | Theory or appendix. Perspective Ward trees, last 20 branches. |
+| [ ] | 32.1 | Add silhouette_behaviour.png | Model selection. K=2,5,6,7. Check negative bars and the 0.7 guide. |
+| [ ] | 32.2 | Add silhouette_value.png | Model selection. K=3,5,6,8. Sampled bars, whole-population counts. |
+| [ ] | 43.1 | Add perspective_stability.png | Validation. Twenty ARI scores for each selected perspective model. |
+| [ ] | 50.1 | Add som_behaviour_maps.png | Supporting SOM. Centered U-matrix and hit maps before/after training. |
+| [ ] | 50.2 | Add som_value_maps.png | Supporting SOM. Same display for Value. |
+| [ ] | 52.1 | Add som_behaviour_features.png | Supporting SOM. Before/after feature weights, matching pair scales. |
+| [ ] | 52.2 | Add som_value_features.png | Supporting SOM. Value feature weights. |
+| [ ] | 56.1 | Add som_perspective_scores.png | Model comparison. Only Behaviour and Value. |
+| [ ] | 61.1 | Add perspective_sizes.png | Selected profiles. Seven Behaviour and three Value groups. |
+| [ ] | 66.1 | Add perspective_profiles.png | Selected profiles. Standardized feature means. |
+| [ ] | 73.1 | Optional perspective_revenue.png | Appendix. Customer and recorded revenue shares by perspective. |
+| [ ] | 79.1 | Refresh/add notebook_cross_counts.png | Integration. Counts and within-Behaviour percentages. |
+| [ ] | 87.1 | Add adjusted_residuals.png | Association analysis. Residuals and significance stars. |
+| [ ] | 91.1 | Add ward_final_count_scores.png | Integration. k=2–8 comparison and selected eight groups. |
+| [ ] | 91.2 | Add ward_combination_tree.png | Integration. Combination tree with customer counts. |
+| [ ] | 95.1 | Add ward8_projections.png | Final results. PCA, t-SNE and UMAP on the same sampled IDs. |
+| [ ] | 97.1 | Add ward8_silhouette.png | Final validation. Individual silhouette bands, complete −1 to 1 range. |
+| [ ] | 99.3 | Refresh/add notebook_profiles.png | Final profiles. Eight standardized rows and customer sizes. |
+| [ ] | 107.1 | Add ward8_revenue.png | Final profiles. Customer and recorded revenue shares. |
+| [ ] | 107.2 | Add ward8_plans.png | Final profiles or appendix. Shares among known plans. |
 
-### Figures to leave out or replace
+## Superseded figures and stored assets
 
-- [ ] The active LaTeX chapters have no obsolete clustering figure to remove. The following files are stored assets. Keep them out of the report unless their source is verified. Preserve the files for the team.
-- [ ] Replace the old single `notebook_silhouette_bands.png` with the two perspective panels above. Use one model comparison layout and one segment profile layout. Check `model_comparison` and `final_profiles` (PNG/PDF) against the current run before reuse.
-- [ ] Omit `merge_dendrogram.png` and `integrated_sensitivity` (PDF/PNG) from the current solution. The business merge uses explicit rules. The current notebook only prepares an alternative capped matrix.
-- [ ] Check `notebook_context.png` and `notebook_distributions.png` for older segment definitions. Prefer the current plan chart and the seven-row profile table. Keep one distribution figure in the main text. The other distribution copies (`observed_distributions`, `preparation_distributions`) and separate preparation missingness/imputation figures can stay unused if the tables already cover them.
+- [ ] Replace the seven-business-segment map, seven-row profile heatmap, seven-segment projections and all S1+S4 figures wherever used. Use the eight-group figures above.
+- [ ] Omit Full-feature SOM, direct Full model experiments and obsolete combination-merge sensitivity plots from the final narrative.
+- [ ] Stored assets remain historical until their source is verified. Check model_comparison, final_profiles, integrated_sensitivity and their PDF alternatives, merge_dendrogram.png, notebook_silhouette_bands.png, notebook_context.png and notebook_distributions.png before reuse.
+- [ ] Keep one observed distribution figure in the main report. Existing observed_distributions and preparation_distributions copies can remain unused if redundant.
 
-## 4. Before sending the report
+## Final run and packaging
 
-1. [ ] Run the notebook from a fresh kernel. Confirm 15,393 assignments, the profile names for each numeric ID, and the seven counts. Verify the zero and mean lines, the 0.7 guide, the grid, both Ward plots and the S1–S7 colors at report size.
-2. [ ] Save the notebook and export the selected figures. Both `report/export_figures.py` and `report/export_preprocessing_figures.py` still read `Group17_Clustering_Code.ipynb`. Check their cell selectors, filenames and input CSVs before switching sources. The preparation script writes `preparation_distributions.png`, while the active TeX uses `clustering_input_distributions.png`. Both `figure_manifest.json` and `preparation_manifest.json` point to the older notebook. Update them and the report README after export.
-3. [ ] Add figure references and captions to the active chapters. Build from `report/` with `make`. Check that Figure 1 still resolves through `fig:preparation-distributions`. Check the PDF for broken links, clipped labels, readable panels and agreement between the summary, figures, tables and recommendations.
+- [x] Remove unused imports, the obsolete segment-row helper, unused constants and write-only model/scaler/SOM-label caches. Preserve the active analysis and saved outputs; refresh figure source positions after removing the empty helper cell.
+
+- [x] Move all imports into the first code cell and all reusable functions into commented setup cells immediately after it. Preserve function bodies, calculation logic, Markdown and saved outputs. Refresh figure source positions after this reorganization.
+
+1. [ ] Restart the kernel, run every cell and save the notebook. Confirm the population, 7/3 perspective counts, all 21 populated combinations and the eight final counts. Check for errors and review the scores against the narrative.
+2. [ ] Check the two SOM runs use 25×25, 20,000 updates, sigma 3.0, learning rate 0.2 and seed 42. The U-matrix uses green/white/black around the trained median; hit maps use white/green counts.
+3. [ ] Check export_notebook_outputs.py and NotebookOutputs/manifest.json. This exporter reads the correct notebook filename but uses hard-coded old cell/output selectors. Update those selectors and the active LaTeX input references together before running it. The saved manifest refers to earlier notebook bytes.
+4. [ ] Verify the submitted filename against the guidelines. They specify GroupXX_Clustering_Code.ipynb, so package the final source as Group17_Clustering_Code.ipynb deliberately. The existing file with that name is an older pipeline.
+5. [ ] Check export_figures.py and export_preprocessing_figures.py, which currently read that older filename and old CSV outputs. Both manifests also refer to the older source. Confirm the input, cell selectors and filenames before exporting. This cleanup does not validate those exporters.
+6. [ ] Add selected figures and captions to the active LaTeX chapters. Update manifests and report README after export. Build the report and check that fig:preparation-distributions resolves.
+7. [ ] Review the built PDF for old labels, population mismatches, placeholders, unresolved references, clipped text and unreadable charts.
