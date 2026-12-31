@@ -150,3 +150,185 @@ with 99th-percentile capping. \\
 
 \end{longtable}
 \endgroup
+
+\subsection*{E. Clustering}
+
+\subsubsection{Behaviour}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Behaviour: clustering results by $K$. Bold indicates the best
+reported evaluation metric within each $K$, including ties.}
+\label{tab:behaviour-full-comparison}
+\begin{tabular}{rlrrrrr}
+\toprule
+$K$ & Configuration & SSE & $R^2$ & Silhouette & Smallest (\%) & Largest (\%) \\
+\midrule
+2 & Ward
+& 41,890.4272 & 0.3221 & \textbf{0.5405} & 16.93 & 83.07 \\
+2 & K-means random
+& 40,629.0777 & \textbf{0.3425} & 0.5349 & 21.47 & 78.53 \\
+2 & K-means++
+& \textbf{40,628.0809} & \textbf{0.3425} & 0.5370 & 21.01 & 78.99 \\
+\addlinespace
+3 & Ward
+& 32,609.5562 & 0.4723 & 0.3954 & 16.93 & 42.47 \\
+3 & K-means random
+& \textbf{30,024.0867} & \textbf{0.5141} & \textbf{0.4970} & 7.84 & 72.27 \\
+3 & K-means++
+& \textbf{30,024.0867} & \textbf{0.5141} & \textbf{0.4970} & 7.84 & 72.27 \\
+\addlinespace
+4 & Ward
+& 23,597.5810 & 0.6181 & 0.4293 & 8.20 & 42.47 \\
+4 & K-means random
+& \textbf{22,911.9907} & \textbf{0.6292} & \textbf{0.4363} & 7.66 & 42.89 \\
+4 & K-means++
+& 22,911.9927 & \textbf{0.6292} & \textbf{0.4363} & 7.66 & 42.88 \\
+\addlinespace
+5 & Ward
+& 18,119.9275 & 0.7068 & 0.4757 & 8.20 & 40.60 \\
+5 & K-means random
+& \textbf{17,236.5154} & \textbf{0.7211} & \textbf{0.4835} & 7.39 & 40.26 \\
+5 & K-means++
+& \textbf{17,236.5154} & \textbf{0.7211} & \textbf{0.4835} & 7.39 & 40.26 \\
+\addlinespace
+6 & Ward
+& 15,249.6676 & 0.7532 & 0.4856 & 2.65 & 40.60 \\
+6 & K-means random
+& 14,115.6047 & \textbf{0.7716} & \textbf{0.4982} & 3.42 & 40.13 \\
+6 & K-means++
+& \textbf{14,115.5963} & \textbf{0.7716} & \textbf{0.4982} & 3.43 & 40.13 \\
+\addlinespace
+7 & Ward
+& 13,622.0091 & 0.7796 & 0.4922 & 2.65 & 40.60 \\
+7 & K-means random
+& 13,028.2970 & 0.7892 & 0.5032 & 2.47 & 39.91 \\
+7 & K-means++
+& \textbf{12,349.0384} & \textbf{0.8002} & \textbf{0.5070} & 3.40 & 39.87 \\
+\addlinespace
+8 & Ward
+& 12,247.8729 & 0.8018 & \textbf{0.4993} & 2.65 & 40.60 \\
+8 & K-means random
+& 11,474.2410 & 0.8143 & 0.4136 & 3.38 & 31.50 \\
+8 & K-means++
+& \textbf{11,279.8304} & \textbf{0.8175} & 0.4410 & 3.40 & 28.28 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Value}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Value: clustering results by $K$. Bold indicates the best
+reported evaluation metric within each $K$, including ties.}
+\label{tab:value-full-comparison}
+\begin{tabular}{rlrrrrr}
+\toprule
+$K$ & Configuration & SSE & $R^2$ & Silhouette & Smallest (\%) & Largest (\%) \\
+\midrule
+2 & Ward
+& 18,894.0678 & 0.3885 & \textbf{0.4460} & 25.03 & 74.97 \\
+2 & K-means random
+& \textbf{18,275.5382} & \textbf{0.4085} & 0.4288 & 37.24 & 62.76 \\
+2 & K-means++
+& 18,275.6468 & \textbf{0.4085} & 0.4288 & 37.36 & 62.64 \\
+\addlinespace
+3 & Ward
+& 9,257.6587 & 0.7004 & 0.5651 & 11.28 & 63.70 \\
+3 & K-means random
+& \textbf{9,185.9108} & \textbf{0.7027} & \textbf{0.5655} & 11.79 & 63.39 \\
+3 & K-means++
+& \textbf{9,185.9108} & \textbf{0.7027} & \textbf{0.5655} & 11.79 & 63.39 \\
+\addlinespace
+4 & Ward
+& 7,021.1351 & 0.7727 & 0.4913 & 11.28 & 33.54 \\
+4 & K-means random
+& 6,411.5512 & \textbf{0.7925} & 0.5147 & 11.43 & 44.94 \\
+4 & K-means++
+& \textbf{6,411.4414} & \textbf{0.7925} & \textbf{0.5149} & 11.44 & 45.04 \\
+\addlinespace
+5 & Ward
+& 5,179.9878 & 0.8323 & 0.5093 & 5.57 & 33.54 \\
+5 & K-means random
+& \textbf{4,960.0893} & \textbf{0.8395} & \textbf{0.5216} & 5.73 & 36.99 \\
+5 & K-means++
+& \textbf{4,960.0893} & \textbf{0.8395} & \textbf{0.5216} & 5.73 & 36.99 \\
+\addlinespace
+6 & Ward
+& 3,973.1307 & 0.8714 & 0.5189 & 1.60 & 33.54 \\
+6 & K-means random
+& \textbf{3,648.3478} & \textbf{0.8819} & \textbf{0.5387} & 3.45 & 36.96 \\
+6 & K-means++
+& \textbf{3,648.3478} & \textbf{0.8819} & \textbf{0.5387} & 3.45 & 36.96 \\
+\addlinespace
+7 & Ward
+& 3,337.3864 & 0.8920 & 0.5380 & 1.60 & 33.54 \\
+7 & K-means random
+& 3,228.0626 & 0.8955 & 0.5387 & 1.66 & 34.96 \\
+7 & K-means++
+& \textbf{3,070.3250} & \textbf{0.9006} & \textbf{0.5489} & 3.45 & 34.93 \\
+\addlinespace
+8 & Ward
+& 2,843.7428 & 0.9080 & 0.5533 & 1.60 & 33.54 \\
+8 & K-means random
+& 2,605.3314 & \textbf{0.9157} & \textbf{0.5736} & 3.38 & 33.34 \\
+8 & K-means++
+& \textbf{2,605.3243} & \textbf{0.9157} & \textbf{0.5736} & 3.38 & 33.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection*{F. Segment actions and pilot measures}
+\begingroup
+\smalltable
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{0.24\linewidth}p{0.49\linewidth}p{\dimexpr0.27\linewidth-4\tabcolsep\relax}@{}}
+\caption{Proposed segment actions and pilot measures.}
+\label{tab:segment-recommendations}\\
+\toprule
+Segment & Proposed action & Evaluation measures \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small Segment-specific recommendations (continued)}\\
+\toprule
+Segment & Proposed action & Evaluation measures \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+S1: High-value service users
+& Test relationship reviews, booking support and timely renewal contact, tailored to meeting, event or guest needs.
+& Renewal rate; booking fulfilment; satisfaction; incremental contribution. \\
+\addlinespace
+S2: High-value regular users
+& Maintain workspace quality and test optional meeting-room or guest-access offers where expressed needs support adoption.
+& Paid add-on conversion; contribution; renewal rate. \\
+\addlinespace
+S3: High-value occasional users
+& Investigate occasional-access needs before proposing flexibility or plan changes. Low attendance alone does not establish churn risk.
+& Response; renewal rate; satisfaction and contribution after changes. \\
+\addlinespace
+S4: Service users with limited renewals
+& Test service-specific bundles and renewal support at confirmed contract dates, accounting for membership exposure.
+& Renewal rate; paid bundle uptake; contribution; capacity requirements. \\
+\addlinespace
+S5: Regular workspace users
+& Test plan reviews and service discovery based on attendance, allowances and stated needs.
+& Accepted plan changes; paid service adoption; contribution. \\
+\addlinespace
+S6: Occasional workspace users
+& Test low-cost engagement through onboarding reminders, event invitations or access reviews after confirming current membership status.
+& Attendance change; cost per additional active member; renewal rate. \\
+\addlinespace
+S7: Near-zero recorded value
+& Reconcile invoices, account ownership and payment attribution before commercial targeting or access changes. Reassess labels after verified corrections.
+& Records reconciled; unresolved cases; verified billing discrepancies. \\
+\end{longtable}
+\endgroup

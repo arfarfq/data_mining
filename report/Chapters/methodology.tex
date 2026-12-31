@@ -1,77 +1,90 @@
-% Copied from notebooks/Group17_Clustering.ipynb; wording unchanged.
-\subsection{Clustering}
+\subsection{Clustering and model selection}
+\label{sec:clustering-methodology}
+The eligible population was clustered in the Behaviour and Value perspective independently. Features excluded from the perspective were retained for later profiling. 
 
-% Notebook Markdown cell 23
-\subsubsection{Choosing a Clustering Methods}
-K-means, K-means++ and Ward Clustering were implemented for  the Behaviour and Value perspectives independently. For each clustering method, clusters were computed, ranging from 2 to 8 clusters. Each of the K-means based clusters ran 20 times for each value of K. The solution with the lowest SSE (explain) was retained as the favourite. Ward's hierarchy was fitted once per perspective and evaluated at K=2 through 8. As the algorithm eventually creates a cluster containing all observations, the algorithm needs to only run once and the cut decisions decide how many resulting clusters there will be. [PERHAPS DENDOGRAM]
+\subsubsection{Candidate configurations}
+Three clustering methods were evaluated: K-means (random initialisation), K-means++ and Ward's hierarchical clustering. Each was compared with  $K=2,\ldots,8$. The K-means were each run 20 initialisations for each value of K. The lowest-SSE solution was saved.  Ward utilised Euclidean distances to create the hierarchy which was then cut for each $K$. 
 
+\subsubsection{Evaluation and visual diagnostics}
+The clustering methods were evaluated with $R^2$ depicting the proportion of variation explained by the clustering. SST measures the total variability and SSE within cluster variability. 
 
-The clustering methods were evaluated with the metrics in Table~\ref{MetricTable}
+\begin{equation}
+    R^2=1-\frac{\mathrm{SSE}}{\mathrm{SST}},
+    \qquad
+    \mathrm{SST}=\sum_{i=1}^{N}\|\mathbf{x}_i-\bar{\mathbf{x}}\|^2,
+\end{equation}
+Silhouette coefficients were calculated within a fixed sample of 2,000 members to conserve on computation. Silhouette coefficients from $-1$ to $1$ where larger values indicate better separation, near zero indicating overlap and negative values suggest a better fit to another cluster. Cluster selection depended on an evaluation of  SSE reductions, $R^2$ gains, mean silhouette, negative-silhouette frequency, cluster sizes and profile interpretability. Generally, increasing $K$ improved SSE and $R^2$; diminishing improvements were therefore prioritised using the elbow method Figure~\ref{fig:elbow}. 
 
-\begingroup
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{Graphics/notebook_outputs/cell_26_0.png}
+\caption{SSE, explained variance and silhouette across candidate cluster counts}
+\label{fig:elbow}
+\end{figure}
+
+\subsubsection{Cluster Method Selection}
+For the Behaviour perspective K-means++ with $K=7$ was selected as it balanced compactness and separation (Table~\ref{tab:behaviour-full-comparison}). It achieved the highest silhouette score of (0.5070); and this selection explains 80.02\% of the variance. Adding an eighth cluster saw an 8.66\% reduction in SSE and a lower silhouette 0.4410. The smallest cluster contained 3.40\% customers, and the largest 39.87\%.
+
+For consistency,  the Value perspective followed suit choosing K-means++. $K=3$ was chosen for its explanatory power, separation and interpretability (Table~\ref{tab:value-full-comparison}). The move from two to three clusters reduced SSE by 49.74\%, explaining 70.27\% of variance. The silhouette score was 0.5655. $K=8$ silhouette of 0.5736 did not justify the additional complexity.  The smallest and largest clusters accounted for 11.79\% and 63.39\% of the population respectively.
+
+\begin{table}[htbp]
+\centering
 \small
-\label{MetricTable}
-\begin{tabularx}{\linewidth}{@{}p{0.29\linewidth}Y@{}}
-
+\caption{Comparison at the retained cluster counts. Bold values indicate the best result within each perspective, including ties.}
+\label{tab:initialisation-comparison}
+\begin{tabular}{llrrrr}
 \toprule
-Metric & Interpretation \\
+Perspective & Configuration & $K$ & SSE & $R^2$ (\%) & Silhouette \\
 \midrule
-Sum of Squared Errors (SSE) & Measures the total squared differences between observed and predicted values. Lower values indicate more compact clusters. \\
-R\textsuperscript{2} & Measures the proportion of total variability explained by the clusters. \\
-Silhouette coefficient & Measures the coherence of clusters where higher values are preferable. \\
-Cluster size distribution & Assesses the relative size and practical relevance of each cluster. \\
+Behaviour & Ward
+& 7 & 13,622.01 & 77.96 & 0.4922 \\
+Behaviour & K-means random
+& 7 & 13,028.30 & 78.92 & 0.5032 \\
+Behaviour & K-means++
+& 7 & \textbf{12,349.04} & \textbf{80.02} & \textbf{0.5070} \\
+\addlinespace
+Value & Ward
+& 3 & 9,257.66 & 70.04 & 0.5651 \\
+Value & K-means random
+& 3 & \textbf{9,185.91} & \textbf{70.27} & \textbf{0.5655} \\
+Value & K-means++
+& 3 & \textbf{9,185.91} & \textbf{70.27} & \textbf{0.5655} \\
 \bottomrule
-\end{tabularx}
-\endgroup
+\end{tabular}
+\end{table}
 
+K-means++ saw the best results for all metrics in the Behaviour perspective. It performed marginally better than random initialisation but the gains were welcomed. Despite identical scores in the Value perspective, K-means++ was selected for consistency with the Behaviour perspective.
 
-SSE and R\textsuperscript{2} were evaluated using all eligible 15,448 members, whereas silhouette coefficients were calculated using only a random sample of 2,000. This was done to reduce computational costs. The same sample was used for each evaluation to ensure comparability.
+As a sanity check, silhouette bands were examined for Behaviour $K \in \{5,6,7,8\}$) and Value $K \in \{2,3,4,5\}$. Horizontal stretch indicates observations coefficients while band thickness shows cluster size.
 
-Generally, R2\textsuperscript{2} is proportional, and SSE is inversely proportional to cluster count. That is, as the number of clusters increases, SSE generally decreases and \(R^2\) generally increases. Cluster count was optimised to the point where adding more clusters yielded only small improvements. These diminishing returns were evaluated alongside to other metrics such as silhouette scores, cluster sizes, and the usefulness of the resulting groups for business interpretation. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{Graphics/silhouette.png}
+\caption{Behaviour: silhouette bands for the saved candidate solutions}
+\label{fig:nb-28-0}
+\end{figure}
 
-\subsubsection{Visual Evaluation of Clustering Solutions}
-In additional top the numerical results previously presented, it is helpful to assess the mosy suitable clusters visually.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{Graphics/silhouette_2.png}
+\caption{Value: silhouette bands for the saved candidate solutions}
+\label{fig:nb-28-1}
+\end{figure}
 
-\begin{itemize}
-\item \textbf{Elbow method (SSE):} The elbow method identifies the point at which increasing the number of clusters produces diminishing returns of within-cluster variability. It is done by identiying the 'elbow' shaped bend in the plot. 
+\subsection{Stability assessment}
+\label{sec:stability-methodology}
+The selected  K-means++ configurations were tested by repeating the analysis on a subset of the sample space over 20 repetitions. Each time, 80\% of observations were randomly selected without replacement. Then, the imputation and standardisation parameters were recomputed, the log transformation was applied and the  two selected K-means++ configurations were refitted over 20 initialisations.
 
-\item \textbf{Explained variance (R\textsuperscript{2}):} Evaluates how much of the variability is explained by the increase of amount of clusters.
+For each iteration, the computed and full-population assignments were compared. The Adjusted Rand Index (ARI) was measured as an agreement metric. A value closer to 1 indicates a high level of agreement, whilst closer to zero is comparable to chance. Stability was exhibited by the mean, standard deviation, minimum and maximum ARI across the 20 repetitions.
 
-\item \textbf{Average silhouette coefficient:} Calculates the silhouette coefficient for each observation and plots the average for each number of clusters to compare cohesion and separation across clustering methods.
+\subsection{Profiling and integration}
+\label{sec:integration-methodology}
+Assignments were joined to cleaned profiling records by member identifier. Original-unit means and medians excluded missing observations separately by variable; standardised means supported feature comparisons. Descriptive names and consistent cluster identifiers followed the observed profiles.
 
-\item \textbf{Ward dendrograms:} Depicts the hierarchical merging process of the Ward algorithm. It highlights large merge distances that can be suitable boundaries.
+Crossing seven Behaviour and three Value labels produced 21 possible combinations. Counts and percentages supported consolidation into seven business segments. Service-oriented groups were combined within standard-value and high-value profiles, regular and occasional workspace users remained separate, and all near-zero recorded-value combinations formed one segment. Original Behaviour labels were retained. Checks required exactly one segment per eligible member. This consolidation used business rules rather than a separate clustering fit.
 
-\end{itemize}
-These diagnostics were evaluated across solutions ranging from 2 to 8 clusters.
+Revenue share used total observed lifetime revenue; the revenue index divided revenue share by member share. Revenue coverage measured the proportion with observed revenue. Age, colleagues, plan allowance and known membership tiers provided external descriptive context. Recorded revenue represents historical contribution rather than profitability or future value.
 
-\input{NotebookOutputs/cell_26}
-
-% Notebook Markdown cell 27
-\subsubsection*{11.1 Silhouette Band Plots}
-
-Silhouette band plots were generated for selected K-means++ solutions
-using the same random sample of 2,000 members to assess cluster sizes,
-cohesion and separation.
-
-The following candidate solutions were examined:
-
-\begin{itemize}
-\item \textbf{Behaviour:} K = 3, 4, 5 and 6.
-\item \textbf{Value:} K = 3, 4, 5 and 6.
-
-\end{itemize}
-The plots can be interpreted as follows:
-
-\begin{itemize}
-\item \textbf{Band thickness:} Represents the number of sampled observations
-  assigned to each cluster.
-\item \textbf{Bar length:} Indicates how well each observation fits its assigned
-  cluster. Higher positive values indicate better separation.
-\item \textbf{Solid vertical line:} Represents a silhouette coefficient of zero.
-  Negative values suggest that observations may fit another cluster better.
-\item \textbf{Dashed vertical line:} Represents the average silhouette coefficient
-  across the sampled observations.
-\end{itemize}
-
-\input{NotebookOutputs/cell_28}
-
+\subsection{Association between Behaviour and Value}
+\label{sec:association-methodology}
+A Pearson chi-square test assessed independence in the $7\times3$ assignment table at the 5\% significance level. Expected frequencies were checked against a minimum of five, and Cram\'er's V measured association strength. Adjusted standardised residuals identified departures from independence, with a two-sided Bonferroni correction across 21 cells giving an absolute threshold of 3.038. The test assumes independent records, potentially weakened by shared accounts, and does not independently validate the consolidated business segments.
