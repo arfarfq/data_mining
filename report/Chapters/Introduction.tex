@@ -8,12 +8,17 @@ Private-office records had a median recorded lifetime value near EUR~20,000, com
 Therefore plan categories provide important context, but, by themselves, do not define how members behave or their value.
 
 The clustering phase builds on this by examining workspace behaviour and recorded value as complementary perspectives.
-The EDA also discovered high correlations between weekly visits and recent-period visits (Spearman's $\rho = 0.93$), as well as plan days and entitled visits ($\rho = 0.88$).
-To prevent repeated weighting of correlated measures, the baseline uses six inputs, divided in Behaviour and Value: average weekly visits, meeting-room hours, event-space hours and guest passes for Behaviour; and recorded lifetime value and renewal count for Value. 
+The EDA also discovered high correlations between weekly visits and recent-period visits ($\rho = 0.93$), as well as plan days and entitled visits ($\rho = 0.88$).
+To prevent repeated weighting of correlated measures, the baseline uses six inputs, divided into:
+\begin{itemize}
+  \item Behaviour: average weekly visits, meeting-room hours, event-space hours and guest passes;
+  \item Value: recorded lifetime value and renewal count. 
+\end{itemize}
+
 Plan tier and other member specific characteristics help interpret the resulting profiles rather than being used as clustering inputs.
-The EDA's initial expectation of four to five member clusters was treated as a mere hypothesis; different solutions were evaluated instead of fixing the number in advance.
-Model comparisons selected seven Behaviour profiles and three Value profiles by using K-means++, forming 21 populated combinations. 
-Ward clustering was used to group the 21 resulting combinations, resulting in eight final groups that were chosen based on both clustering scores and profile distinctiveness.
+The EDA's initial expectation of four to five member clusters was treated as a mere hypothesis; different solutions were tested instead of fixing the number in advance.
+Model comparisons led to K-means++ solutions with seven Behaviour clusters and three Value clusters, forming 21 populated combinations. 
+Ward clustering was used to group the 21 resulting combinations, creating eight final groups that were chosen based on both clustering scores and profile distinctiveness.
 
 The first step in preparation was removing exact duplicates and comparing member IDs.
 Similar profiles with different IDs weren't removed, as similarity alone doesn't mean that two records are duplicates.
@@ -22,6 +27,15 @@ The clustering analysis excluded 55 members whose service flag was false even th
 No member met both exclusion rules; members whose service flag was true and recorded use of zero were retained.
 This left 15,393 eligible members from the EDA's 15,450 distinct records.
 
-For the baseline, missing inputs were filled with the median of the observed values among eligible members. As an alternative, five-neighbour K-nearest-neighbours (KNN) imputation was evaluated by randomly masking 5\% of observed values in features with missing data. Both methods were tested on the same masked values using mean absolute error, root mean squared error and log mean absolute error. KNN was applied separately within the Behaviour and Value perspectives, using log-transformed, standardised features. This comparison measures recovery of known values and cannot establish that real missingness follows the same pattern.
+For the baseline, missing inputs were replaced with the median of the observed values among eligible members.
+As an alternative, five-neighbour K-nearest-neighbours imputation was evaluated by randomly masking 5\% of observed values in features with missing data.
+Both were tested on the same masked values using mean absolute error, root mean squared error and log mean absolute error.
+KNN was applied separately within the Behaviour and Value profiles, with log-transformed standardised features.
+This comparison measures recovery of known values and can't establish that real missingness follows this pattern.
 
-The EDA also examined derived measures such as add-on breadth, recent utilisation, revenue per visit and provisional tenure. These measures helped describe members, but were not added to the six-input baseline: ratios depend on usable denominators, and tenure is uncertain because the available end date refers to the first membership period and some dates are placeholders. For the clustering baseline, $\log(1+x)$ was applied to average weekly visits, the three service-use inputs and lifetime value; renewal counts were left untransformed. All six inputs were then standardised using StandardScaler, reducing the influence of differing measurement units while retaining valid large values. The untransformed observations and derived measures remain available to interpret and profile the resulting groups.
+The EDA also explored derived measures such as add-on breadth, recent utilisation, revenue per visit and provisional tenure.
+These measures helped describe members but weren't included in the baseline inputs.
+Ratios depend on usable denominators, while tenure estimates are uncertain due to the available end date referring to the first membership period and some dates being placeholders.
+For the clustering baseline, $\log(1+x)$ was applied to average weekly visits, the three service-use inputs and lifetime value, and renewal counts were left untransformed.
+All baseline inputs were then standardised using StandardScaler, making features on different scales easier to compare without needing to remove or cap valid high observations.
+Although the clustering used transformed standardised inputs, the resulting groups were interpreted using the values in their original units and the derived measures.
