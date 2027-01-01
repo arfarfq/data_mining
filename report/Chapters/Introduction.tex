@@ -3,7 +3,7 @@
 
 The first phase explored how ACDC members differ in workspace usage and recorded value.
 After removing 15 exact duplicate rows, the exploratory analysis described 15,450 distinct member records.
-It found substantial variation amongst members on the same plan, in attendance and use of add-on services.
+It found substantial variation amongst members on the same plan, in attendance and add-on services.
 Private-office records had a median recorded lifetime value near EUR~20,000, compared with around EUR~321 for hot-desk records; however, lifetime value is cumulative and may reflect account size or membership duration.
 Therefore plan categories provide important context, but, by themselves, do not define how members behave or their value.
 
@@ -12,11 +12,15 @@ The EDA also discovered high correlations between weekly visits and recent-perio
 To prevent repeated weighting of correlated measures, the baseline uses six inputs, divided in Behaviour and Value: average weekly visits, meeting-room hours, event-space hours and guest passes for Behaviour; and recorded lifetime value and renewal count for Value. 
 Plan tier and other member specific characteristics help interpret the resulting profiles rather than being used as clustering inputs.
 The EDA's initial expectation of four to five member clusters was treated as a mere hypothesis; different solutions were evaluated instead of fixing the number in advance.
-The seven Behaviour and three Value K-means++ profiles form 21 populated combinations. Ward clustering was applied to the average feature profile of each combination, and eight final groups were selected by considering both clustering scores and profile differences.
+Model comparisons selected seven Behaviour profiles and three Value profiles by using K-means++, forming 21 populated combinations. 
+Ward clustering was used to group the 21 resulting combinations, resulting in eight final groups that were chosen based on both clustering scores and profile distinctiveness.
 
-Preparation started by removing exact duplicates and comparing member IDs, similar profiles with different IDs weren't removed as similarity alone doesn't mean that two records are duplicates.
-Categories and date formats were standardised, invalid values and suspected date placeholders were flagged or masked, and inconsistencies between service flags and recorded quantities were checked.
-The clustering analysis excluded 55 members whose service flag was false despite recorded non-zero use, and two members with more than half of the six baseline inputs missing. No member met both exclusion rules; members with a true service flag and zero recorded use were retained. This left 15,393 eligible members from the 15,450 distinct records.
+The first step in preparation was removing exact duplicates and comparing member IDs.
+Similar profiles with different IDs weren't removed, as similarity alone doesn't mean that two records are duplicates.
+Categories and date formats were standardised, invalid values and suspected date placeholders were flagged or masked, and inconsistencies between service flags and the recorded quantities were checked.
+The clustering analysis excluded 55 members whose service flag was false even though non-zero use was recorded, and two members with more than half of the six baseline inputs missing were also excluded.
+No member met both exclusion rules; members whose service flag was true and recorded use of zero were retained.
+This left 15,393 eligible members from the EDA's 15,450 distinct records.
 
 For the baseline, missing inputs were filled with the median of the observed values among eligible members. As an alternative, five-neighbour K-nearest-neighbours (KNN) imputation was evaluated by randomly masking 5\% of observed values in features with missing data. Both methods were tested on the same masked values using mean absolute error, root mean squared error and log mean absolute error. KNN was applied separately within the Behaviour and Value perspectives, using log-transformed, standardised features. This comparison measures recovery of known values and cannot establish that real missingness follows the same pattern.
 
